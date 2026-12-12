@@ -20,12 +20,6 @@ html {
   color-scheme: dark;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.has-gsap) {
-    scroll-behavior: smooth;
-  }
-}
-
 body {
   min-height: 100vh;
   background: var(--bg);
@@ -121,27 +115,7 @@ html:has(dialog[open]) {
   color: var(--ink);
 }
 
-/* ---- Typography helpers --------------------------------------------------- */
-.t-mono {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--track-mono);
-  text-transform: uppercase;
-}
-
-.t-display {
-  font-family: var(--font-display);
-  font-weight: 800;
-  line-height: var(--lh-crush);
-  letter-spacing: var(--track-display);
-  text-transform: uppercase;
-}
-
-.t-graphic {
-  font-family: var(--font-graphic);
-  text-transform: uppercase;
-}
-
+/* ---- Placeholder copy ------------------------------------------------------ */
 .placeholder-text {
   background: repeating-linear-gradient(-45deg, rgb(233 216 61 / 0.55) 0 6px, rgb(233 216 61 / 0.3) 6px 12px);
   padding: 0 0.25em;
@@ -203,6 +177,13 @@ html:has(dialog[open]) {
   outline: none;
 }
 
+/* Sections and <main> receive focus after in-page navigation; don't outline the whole block. */
+main:focus,
+[data-section]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 /* ---- Lenis (smooth scroll) ---------------------------------------------- */
 html.lenis,
 html.lenis body {
@@ -236,17 +217,15 @@ html.lenis body {
   content: "Sample";
   position: absolute;
   z-index: 8;
-  top: -10px;
+  top: -9px;
   right: 14px;
-  padding: 3px 8px 2px;
+  padding: 3px 7px 2px;
   background: var(--yellow);
   color: var(--ink);
-  border: 2px solid var(--ink);
-  font: 700 var(--fs-micro) / 1 var(--font-mono);
+  border: 1px solid var(--ink);
+  font: 700 10px / 1 var(--font-mono);
   letter-spacing: var(--track-mono);
   text-transform: uppercase;
-  transform: rotate(3deg);
-  box-shadow: 2px 2px 0 var(--ink);
   pointer-events: none;
 }
 

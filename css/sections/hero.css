@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CH.01 — Hero: retro TV broadcast
+   CH.01 — Hero: retro TV broadcast (ink set, one orange band, one sticker)
    ========================================================================== */
 
 .hero {
@@ -15,70 +15,17 @@
   overflow: clip;
 }
 
-/* ---- Background layers --------------------------------------------------- */
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  color: var(--cream);
-}
-
-.hero__halftone {
-  position: absolute;
-  top: -12%;
-  left: -10%;
-  width: 62%;
-  height: 80%;
-  background-image: radial-gradient(circle, var(--orange) 0 1.7px, transparent 2.1px);
-  background-size: 13px 13px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 30% 30%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 75%);
-  mask-image: radial-gradient(ellipse 60% 60% at 30% 30%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 75%);
-  opacity: 0.5;
-}
-
+/* One diagonal band behind the TV */
 .hero__band {
   position: absolute;
-  left: -15%;
-  right: -15%;
-  top: 58%;
-  height: clamp(110px, 15vw, 230px);
+  z-index: 0;
+  left: 30%;
+  right: -20%;
+  top: 56%;
+  height: clamp(90px, 12vw, 180px);
   background: var(--orange);
-  border-block: var(--stroke-thick) solid var(--ink);
-  transform: rotate(-13deg);
-  transform-origin: 50% 50%;
-}
-
-.hero__band::before {
-  content: "";
-  position: absolute;
-  inset: 12px 0 auto;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, var(--ink) 0 18px, transparent 18px 30px);
-  opacity: 0.6;
-}
-
-.hero__band span {
-  position: absolute;
-  inset: auto 0 -26px;
-  height: 20px;
-  background: var(--hazard);
-  border-block: 3px solid var(--ink);
-}
-
-.hero__ghost {
-  position: absolute;
-  left: -0.04em;
-  bottom: 0.02em;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-style: italic;
-  font-size: 31vw;
-  line-height: 0.74;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 2px rgb(241 235 221 / 0.13);
+  rotate: -12deg;
+  pointer-events: none;
 }
 
 /* ---- Layout -------------------------------------------------------------- */
@@ -104,19 +51,16 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 14px 6px 12px;
-  border: 2px solid rgb(241 235 221 / 0.35);
-  border-radius: var(--radius-pill);
-  background: rgb(21 21 21 / 0.7);
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   letter-spacing: var(--track-mono);
   text-transform: uppercase;
+  color: rgb(241 235 221 / 0.8);
 }
 
 .hero__title {
   --name-size: min(17vw, 27svh);
-  margin-top: 2.2vh;
+  margin-top: 2.4vh;
   font-family: var(--font-display);
   font-weight: 900;
   font-size: calc(var(--name-size) * var(--name-fit, 1));
@@ -126,6 +70,10 @@
   white-space: nowrap;
 }
 
+.hero__title:focus {
+  outline: none;
+}
+
 .hero__line {
   display: block;
   width: max-content;
@@ -133,7 +81,6 @@
 
 .hero__line--1 {
   color: var(--cream);
-  text-shadow: 0.035em 0.03em 0 var(--orange);
 }
 
 .hero__line--2 {
@@ -142,26 +89,26 @@
   margin-left: 0.42em;
   color: var(--orange);
   font-style: italic;
-  text-shadow: 0.035em 0.03em 0 var(--cream);
-}
-
-.hero__title:hover .hero__line {
-  animation: tv-interference 0.45s steps(2) 1;
 }
 
 .hero__roles {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 12px;
-  margin-top: 3.2vh;
+  margin-top: 3.4vh;
+  color: var(--cream);
+}
+
+.hero__roles .tag:last-child {
+  color: var(--cyan);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 22px;
-  margin-top: 3.6vh;
+  gap: 16px 20px;
+  margin-top: 3.8vh;
 }
 
 /* ---- TV stage ------------------------------------------------------------ */
@@ -176,7 +123,7 @@
 .tv {
   --tv-plastic: #ece3cf;
   position: relative;
-  width: min(100%, 760px);
+  width: min(100%, 740px);
   margin-inline: auto;
 }
 
@@ -223,33 +170,16 @@
   grid-template-columns: minmax(0, 1fr) 19%;
   gap: 4%;
   padding: 4.2%;
-  background:
-    radial-gradient(ellipse 40% 30% at 85% 92%, rgb(120 100 60 / 0.12), transparent 70%),
-    linear-gradient(180deg, #f7f0df 0%, var(--tv-plastic) 38%, #dcd0b4 100%);
+  background: linear-gradient(180deg, #f7f0df 0%, var(--tv-plastic) 38%, #dcd0b4 100%);
   border: var(--stroke-thick) solid var(--ink);
   border-radius: 36px 36px 28px 28px;
   box-shadow:
     inset 0 4px 0 rgb(255 255 255 / 0.75),
     inset 0 -7px 0 rgb(0 0 0 / 0.08),
-    14px 14px 0 0 #b3a685,
-    14px 14px 0 var(--stroke-thick) var(--ink),
-    36px 48px 80px rgb(0 0 0 / 0.55);
+    12px 12px 0 0 #b3a685,
+    12px 12px 0 var(--stroke-thick) var(--ink),
+    30px 44px 70px rgb(0 0 0 / 0.5);
   rotate: -1.5deg;
-}
-
-/* scuff + sticker residue for an imperfect, used look */
-.tv__body::after {
-  content: "";
-  position: absolute;
-  left: 8%;
-  bottom: 3.5%;
-  width: 22%;
-  height: 4%;
-  border-radius: 40%;
-  background: rgb(90 75 50 / 0.13);
-  filter: blur(1px);
-  transform: rotate(-2deg);
-  pointer-events: none;
 }
 
 .tv__bezel {
@@ -258,16 +188,14 @@
   background: linear-gradient(160deg, #2e2e2e 0%, #141414 70%);
   border: var(--stroke-thick) solid var(--ink);
   border-radius: 28px;
-  box-shadow:
-    inset 0 0 0 3px #3b3b3b,
-    inset 0 10px 24px rgb(0 0 0 / 0.65);
+  box-shadow: inset 0 0 0 3px #3b3b3b, inset 0 10px 24px rgb(0 0 0 / 0.65);
 }
 
 .tv__screen {
   aspect-ratio: 4 / 3;
   border-radius: 7% / 9.5%;
   border: 3px solid #000;
-  box-shadow: 0 0 0 2px #474747, 0 0 30px rgb(100 201 196 / 0.18);
+  box-shadow: 0 0 0 2px #474747, 0 0 30px rgb(100 201 196 / 0.16);
 }
 
 .tv__screen .crt__vignette,
@@ -297,12 +225,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--phosphor);
-  text-shadow: 0 0 6px rgb(100 201 196 / 0.75);
 }
 
 .osd--top {
@@ -334,23 +256,20 @@
 .program__hello {
   margin-bottom: 0.4em;
   font-family: var(--font-graphic);
-  font-size: clamp(20px, 3.1vw, 44px);
+  font-size: clamp(20px, 3vw, 42px);
   line-height: 1;
   text-transform: uppercase;
   color: var(--cream);
-  text-shadow:
-    2px 0 rgb(240 90 40 / 0.85),
-    -2px 0 rgb(100 201 196 / 0.85),
-    0 0 18px rgb(216 255 246 / 0.35);
+  text-shadow: 2px 0 rgb(240 90 40 / 0.8), -2px 0 rgb(100 201 196 / 0.8);
 }
 
 .program__intro {
   max-width: 36ch;
   font-family: var(--font-mono);
-  font-size: clamp(11px, 1.08vw, 15.5px);
+  font-size: clamp(11px, 1.08vw, 15px);
   line-height: 1.55;
   color: var(--phosphor);
-  text-shadow: 0 0 8px rgb(100 201 196 / 0.6);
+  text-shadow: 0 0 8px rgb(100 201 196 / 0.55);
 }
 
 .caret {
@@ -359,7 +278,6 @@
   height: 1.05em;
   margin-left: 3px;
   background: var(--phosphor);
-  box-shadow: 0 0 8px rgb(100 201 196 / 0.8);
   vertical-align: -0.17em;
   animation: blink 1s steps(1, end) infinite;
 }
@@ -419,7 +337,6 @@
 .program__mascot {
   width: 30%;
   align-self: end;
-  animation: float 3.2s ease-in-out infinite;
 }
 
 .program__nosignal {
@@ -438,12 +355,6 @@
   color: rgb(241 235 221 / 0.75);
 }
 
-@keyframes float {
-  50% {
-    transform: translateY(-8%) rotate(4deg);
-  }
-}
-
 /* ---- TV side panel ----------------------------------------------------- */
 .tv__panel {
   display: flex;
@@ -454,7 +365,7 @@
   background: linear-gradient(180deg, #e7ddc6 0%, #d4c8ac 100%);
   border: var(--stroke) solid var(--ink);
   border-radius: 18px;
-  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.6), inset 0 -4px 0 rgb(0 0 0 / 0.07);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.6);
 }
 
 .tv__brand {
@@ -478,7 +389,7 @@
   border-radius: 50%;
   background: repeating-conic-gradient(from 0deg, #262626 0 7deg, #3c3c3c 7deg 14deg);
   border: var(--stroke) solid var(--ink);
-  box-shadow: 0 5px 0 var(--ink), inset 0 0 0 4px rgb(255 255 255 / 0.07);
+  box-shadow: 0 5px 0 var(--ink);
   transition: box-shadow var(--dur-1), translate var(--dur-1);
 }
 
@@ -567,7 +478,7 @@ button.tv__knob:active {
 
 .tv__feet span {
   width: 11%;
-  height: 24px;
+  height: 22px;
   background: var(--ink);
   clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
 }
@@ -577,53 +488,22 @@ button.tv__knob:active {
   z-index: -1;
   left: 4%;
   right: -4%;
-  bottom: -30px;
-  height: 54px;
+  bottom: -28px;
+  height: 50px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.65), transparent 70%);
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.6), transparent 70%);
 }
 
-/* ---- Stickers around the TV -------------------------------------------- */
+/* ---- The sticker ------------------------------------------------------ */
 .hero__sticker {
   position: absolute;
   z-index: 6;
-  height: auto;
-  filter: drop-shadow(4px 4px 0 var(--ink));
-  pointer-events: none;
-}
-
-.hero__sticker--rewind {
-  top: 4%;
-  left: -3%;
-  width: clamp(86px, 9.5vw, 150px);
-  animation: spin 22s linear infinite;
-}
-
-.hero__sticker--new {
-  right: -2%;
-  bottom: 13%;
-  width: clamp(76px, 8.4vw, 128px);
-  rotate: 12deg;
-}
-
-.hero__tape {
-  top: 10%;
-  right: 6%;
-  --r: 22deg;
-}
-
-.hero__note {
-  position: absolute;
-  z-index: 6;
+  top: 6%;
   left: -2%;
-  bottom: 1%;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-style: italic;
-  font-size: clamp(18px, 1.7vw, 26px);
-  color: var(--yellow);
-  rotate: -5deg;
-  white-space: nowrap;
+  width: clamp(80px, 8.5vw, 132px);
+  height: auto;
+  pointer-events: none;
+  animation: spin 24s linear infinite;
 }
 
 @keyframes spin {
@@ -648,7 +528,7 @@ button.tv__knob:active {
   font-size: var(--fs-micro);
   letter-spacing: var(--track-wide);
   text-transform: uppercase;
-  color: rgb(241 235 221 / 0.78);
+  color: rgb(241 235 221 / 0.7);
 }
 
 .hero__meta > span {
@@ -657,19 +537,8 @@ button.tv__knob:active {
   gap: 8px;
 }
 
-.hero__meta > span::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  background: var(--orange);
-}
-
 .hero__ticker {
   z-index: 3;
-  width: 104%;
-  margin-left: -2%;
-  rotate: -1deg;
-  transform-origin: 50% 50%;
 }
 
 /* ---- Responsive -------------------------------------------------------- */
@@ -682,11 +551,11 @@ button.tv__knob:active {
 @media (max-width: 860px) {
   .hero__inner {
     grid-template-columns: 1fr;
-    padding-top: calc(var(--header-h) + 22px);
+    padding-top: calc(var(--header-h) + 24px);
   }
 
   .hero__title {
-    --name-size: 30vw;
+    --name-size: 29vw;
   }
 
   .hero__line--2 {
@@ -702,19 +571,17 @@ button.tv__knob:active {
   }
 
   .hero__stage {
-    padding: 70px 0 34px;
+    padding: 64px 0 34px;
   }
 
   .tv {
-    width: min(100%, 560px);
+    width: min(100% - 18px, 540px);
+    margin-left: 0;
   }
 
   .hero__band {
-    top: 64%;
-  }
-
-  .hero__ghost {
-    font-size: 44vw;
+    left: -20%;
+    top: 68%;
   }
 }
 
@@ -742,12 +609,8 @@ button.tv__knob:active {
     width: 60%;
   }
 
-  .hero__note {
-    display: none;
-  }
-
   .btn--play .btn__label {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .hero__meta > span:nth-child(2) {

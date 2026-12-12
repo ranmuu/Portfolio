@@ -1,9 +1,9 @@
 /* ==========================================================================
-   CH.04 — Archive: VHS rental shelf (orange set) + case file overlay
+   CH.04 — Archive: VHS shelf (flat orange set) + case file overlay
    Layout modes:
-   - .archive.is-scrubbed  desktop + FX on: pinned, vertical scroll drives the shelf (JS)
-   - default, ≥ 900px      wrapped shelf (reduced motion / no JS)
-   - default, < 900px      native swipe shelf with scroll-snap
+   - .archive.is-scrubbed   desktop with FX on: pinned, vertical scroll moves the shelf (JS)
+   - default, >= 900px      wrapped shelf (FX off / no JS)
+   - default, < 900px       native swipe shelf with scroll snap
    ========================================================================== */
 
 .archive {
@@ -20,97 +20,6 @@
   overflow: clip;
 }
 
-.archive::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle, rgb(21 21 21 / 0.16) 0 1.5px, transparent 2px) 0 0 / 14px 14px,
-    repeating-linear-gradient(90deg, transparent 0 118px, rgb(21 21 21 / 0.07) 118px 122px);
-  pointer-events: none;
-}
-
-.archive__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.archive__ghost {
-  position: absolute;
-  top: 46%;
-  left: 0;
-  translate: 0 -50%;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-style: italic;
-  font-size: clamp(9rem, 34vh, 22rem);
-  line-height: 0.8;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 2px rgb(21 21 21 / 0.2);
-}
-
-.archive__sign {
-  position: absolute;
-  top: calc(var(--header-h) + 18px);
-  right: var(--gutter);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.archive__neon {
-  padding: 6px 16px 4px;
-  background: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 2px #333;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 30px;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--cyan);
-  text-shadow: 0 0 6px var(--cyan), 0 0 18px rgb(100 201 196 / 0.8);
-  animation: neon 5s steps(1, end) infinite;
-}
-
-.archive__aisle {
-  padding: 5px 10px 4px;
-  background: var(--cream);
-  border: 2px solid var(--ink);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: var(--fs-micro);
-  letter-spacing: var(--track-mono);
-  text-transform: uppercase;
-  rotate: 2deg;
-}
-
-@keyframes neon {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  41% {
-    opacity: 0.35;
-  }
-  42% {
-    opacity: 1;
-  }
-  44% {
-    opacity: 0.5;
-  }
-  45% {
-    opacity: 1;
-  }
-}
-
 /* ---- Viewport + track ---------------------------------------------------- */
 .archive__viewport {
   position: relative;
@@ -122,6 +31,7 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
   scrollbar-width: none;
 }
 
@@ -130,27 +40,24 @@
 }
 
 .archive__track {
-  --tape-w: clamp(272px, 80vw, 340px);
+  --tape-w: clamp(270px, 80vw, 330px);
   position: relative;
   display: flex;
   align-items: flex-end;
-  gap: clamp(30px, 4vw, 64px);
+  gap: clamp(28px, 3.6vw, 56px);
   width: max-content;
-  padding: 96px var(--gutter) 76px;
+  padding: 92px var(--gutter) 56px;
 }
 
-/* the shelf board the tapes stand on */
+/* the shelf the tapes stand on */
 .archive__track::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 40px;
-  height: 36px;
-  background:
-    linear-gradient(180deg, #3a3a3a 0 6px, var(--ink) 6px 100%);
-  border-block: 3px solid var(--ink);
-  box-shadow: 0 14px 0 rgb(21 21 21 / 0.25);
+  bottom: 36px;
+  height: 20px;
+  background: var(--ink);
   pointer-events: none;
 }
 
@@ -160,8 +67,8 @@
   z-index: 2;
   flex: none;
   align-self: center;
-  width: min(84vw, 560px);
-  padding-bottom: 24px;
+  width: min(84vw, 540px);
+  padding-bottom: 32px;
   scroll-snap-align: start;
 }
 
@@ -182,105 +89,52 @@
 
 .archive__kicker::before {
   content: "";
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   background: var(--yellow);
 }
 
 .archive__title {
-  position: relative;
   margin: 18px 0 22px;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(4.25rem, 9vw, 9.5rem);
+  font-size: clamp(4.25rem, 9vw, 9rem);
   line-height: 0.82;
   letter-spacing: var(--track-display);
   text-transform: uppercase;
 }
 
-.archive__title > span[data-split],
-.archive__title em {
+.archive__title-line {
   display: block;
   width: max-content;
 }
 
-.archive__title > span[data-split] {
-  text-shadow: 0.04em 0.04em 0 var(--cream);
-}
-
-.archive__title em {
+.archive__title-em {
   margin-top: 0.06em;
   padding: 0.04em 0.14em 0;
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--orange);
   font-style: italic;
-  box-shadow: 0.06em 0.06em 0 var(--cream);
-  transform: skewX(-6deg);
-}
-
-.archive__title-num {
-  position: absolute;
-  z-index: -1;
-  top: -0.5em;
-  right: -0.05em;
-  font-family: var(--font-graphic);
-  font-size: 1.1em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 3px var(--ink);
-  opacity: 0.5;
 }
 
 .archive__lede {
-  max-width: 36ch;
+  max-width: 34ch;
   font-size: var(--fs-md);
   font-weight: 500;
   line-height: 1.4;
 }
 
-.archive__rules {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-.archive__rules li {
-  padding: 6px 12px 5px;
-  background: var(--cream);
-  border: var(--stroke) solid var(--ink);
-  box-shadow: var(--shadow-hard-sm);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: var(--fs-micro);
-  letter-spacing: var(--track-mono);
-  text-transform: uppercase;
-  rotate: -2deg;
-}
-
-.archive__rules li:nth-child(2) {
-  background: var(--yellow);
-  rotate: 2deg;
-}
-
-.archive__rules li:nth-child(3) {
-  background: var(--ink);
-  color: var(--cream);
-  rotate: -1deg;
-}
-
 .archive__hint {
-  margin-top: 26px;
+  margin-top: 24px;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: var(--fs-xs);
   letter-spacing: var(--track-wide);
   text-transform: uppercase;
-  animation: blink 1.4s steps(1, end) infinite;
 }
 
-.archive.is-scrubbed .archive__hint-touch,
-.archive:not(.is-scrubbed) .archive__hint-desktop {
+.archive.is-scrubbed .archive__hint-swipe,
+.archive:not(.is-scrubbed) .archive__hint-scroll {
   display: none;
 }
 
@@ -288,12 +142,12 @@
 .tape {
   --tape-bg: var(--ink);
   --tape-fg: var(--cream);
+  --tape-btn: var(--cream);
+  --tape-btn-fg: var(--ink);
   --tape-band: var(--orange);
   --tape-band-fg: var(--ink);
-  --tape-title: var(--cream);
   --tape-em: var(--yellow);
-  --tape-title-shadow: var(--orange);
-  --tape-chip: currentColor;
+  --tape-num: rgb(241 235 221 / 0.16);
   position: relative;
   flex: none;
   width: var(--tape-w);
@@ -304,22 +158,19 @@
   position: relative;
 }
 
-/* cassette that slides out of the sleeve */
+/* the cassette that slides up out of the sleeve */
 .tape__cassette {
   position: absolute;
   z-index: 0;
   top: 0;
-  left: 6%;
-  right: 6%;
-  height: 176px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 6px, rgb(255 255 255 / 0.04) 6px 8px),
-    linear-gradient(180deg, #2b2b2b, #121212);
-  border: var(--stroke-thick) solid var(--ink);
+  left: 7%;
+  right: 7%;
+  height: 168px;
+  background: linear-gradient(180deg, #2b2b2b, #121212);
+  border: var(--stroke) solid var(--ink);
   border-radius: 12px 12px 6px 6px;
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.12);
   transform: translateY(10px);
-  transition: transform 0.6s var(--ease-back);
+  transition: transform 0.55s var(--ease-out);
 }
 
 .cassette__label {
@@ -330,8 +181,7 @@
   padding: 6px 8px 5px 12px;
   background: var(--cream);
   color: var(--ink);
-  border: 2px solid var(--ink);
-  border-left: 12px solid var(--tape-band);
+  border-left: 10px solid var(--tape-band);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 11px;
@@ -344,33 +194,27 @@
 
 .cassette__reels {
   position: absolute;
-  top: 56px;
+  top: 54px;
   left: 16%;
   right: 16%;
-  height: 64px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 8%;
-  background: rgb(255 255 255 / 0.07);
-  border: 2px solid #000;
+  background: rgb(255 255 255 / 0.06);
   border-radius: 8px;
 }
 
 .cassette__reels i {
-  width: 46px;
+  width: 42px;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
     radial-gradient(circle, #111 0 16%, transparent 17%),
     repeating-conic-gradient(var(--cream) 0 22deg, #262626 22deg 60deg);
   border: 3px solid #000;
-  box-shadow: 0 0 0 7px #3a2a20, 0 0 0 9px #000;
   animation: reel 1.6s linear infinite paused;
-}
-
-.cassette__reels i:last-child {
-  box-shadow: 0 0 0 3px #3a2a20, 0 0 0 5px #000;
 }
 
 @keyframes reel {
@@ -382,7 +226,7 @@
 .tape:hover .tape__cassette,
 .tape:focus-within .tape__cassette,
 .tape.is-current .tape__cassette {
-  transform: translateY(-74px);
+  transform: translateY(-70px);
 }
 
 .tape:hover .cassette__reels i,
@@ -391,38 +235,28 @@
   animation-play-state: running;
 }
 
-/* sleeve (front cover) */
+/* sleeve */
 .tape__sleeve {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 540px;
+  min-height: 520px;
   padding: 0 16px 16px;
   background: var(--tape-bg);
   color: var(--tape-fg);
-  border: var(--stroke-thick) solid var(--ink);
-  border-radius: 8px;
-  box-shadow: 10px 10px 0 var(--ink);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 var(--ink);
   overflow: hidden;
-  transition: transform 0.5s var(--ease-back), box-shadow 0.5s var(--ease-out);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 
 .tape:hover .tape__sleeve,
 .tape:focus-within .tape__sleeve {
-  transform: translateY(-8px) rotate(-1deg);
-  box-shadow: 14px 18px 0 var(--ink);
-}
-
-/* worn plastic sheen */
-.tape__sleeve::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.16) 0%, transparent 26%, transparent 70%, rgb(255 255 255 / 0.07) 86%, transparent 100%);
-  pointer-events: none;
+  transform: translateY(-6px);
+  box-shadow: 12px 14px 0 var(--ink);
 }
 
 .tape__top {
@@ -433,7 +267,6 @@
   padding: 7px 12px 6px;
   background: var(--tape-band);
   color: var(--tape-band-fg);
-  border-bottom: var(--stroke) solid var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 10px;
@@ -442,34 +275,28 @@
   white-space: nowrap;
 }
 
-.tape__art {
-  position: relative;
-  flex: 1 1 120px;
-  min-height: 104px;
-  margin: 0 -16px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 64%, transparent 100%);
-  mask-image: linear-gradient(#000 64%, transparent 100%);
-}
-
-.tape__art::before,
-.tape__art::after {
-  content: "";
+.tape__num {
   position: absolute;
+  z-index: 0;
+  top: 26px;
+  right: 10px;
+  font-family: var(--font-graphic);
+  font-size: 7.5rem;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--tape-num);
+  pointer-events: none;
 }
 
 .tape__title {
   position: relative;
-  z-index: 2;
-  margin-top: -0.62em;
+  z-index: 1;
+  margin-top: 54px;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.6rem, 3.2vw, 3.3rem);
+  font-size: clamp(2.5rem, 3.1vw, 3.2rem);
   line-height: 0.84;
-  letter-spacing: -0.005em;
   text-transform: uppercase;
-  color: var(--tape-title);
-  text-shadow: 0.05em 0.05em 0 var(--tape-title-shadow);
 }
 
 .tape__title em {
@@ -484,19 +311,15 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.tape__genre::before {
-  content: "■ ";
-  color: var(--tape-band);
+  opacity: 0.85;
 }
 
 .tape__still {
   position: relative;
-  margin: 0;
-  aspect-ratio: 16 / 9;
+  margin: 4px 0 0;
+  aspect-ratio: 16 / 10;
   background: #000;
-  border: var(--stroke) solid var(--ink);
+  border: 2px solid var(--ink);
   overflow: hidden;
 }
 
@@ -508,7 +331,7 @@
 }
 
 .tape:hover .tape__still img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .tape__still::after {
@@ -516,7 +339,7 @@
   position: absolute;
   inset: 0;
   background: var(--scanlines);
-  opacity: 0.45;
+  opacity: 0.35;
   pointer-events: none;
 }
 
@@ -551,7 +374,7 @@
 
 .tape__stack li {
   padding: 3px 7px 2px;
-  border: 2px solid var(--tape-chip);
+  border: 1px solid currentColor;
   border-radius: 3px;
   font-family: var(--font-mono);
   font-weight: 700;
@@ -560,75 +383,11 @@
   text-transform: uppercase;
 }
 
-/* rating badge, barcode and year float over the art */
-.tape__foot {
-  position: absolute;
-  z-index: 2;
-  top: 40px;
-  left: 12px;
-  right: 12px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.tape__rating {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  gap: 0 6px;
-  padding: 3px 6px 3px 3px;
-  background: var(--cream);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  line-height: 1.15;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.tape__rating b {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  min-width: 26px;
-  height: 26px;
-  padding: 0 3px;
-  background: var(--ink);
-  color: var(--cream);
-  font-family: var(--font-graphic);
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.tape__barcode {
-  width: 16px;
-  height: auto;
-  margin-left: auto;
-  margin-right: 8px;
-  padding: 3px 2px;
-  background: var(--cream);
-  border: 2px solid var(--ink);
-}
-
-.tape__year {
-  padding: 3px 6px 2px;
-  background: var(--ink);
-  color: var(--cream);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .tape__actions {
   display: flex;
   gap: 8px;
   margin-top: auto;
-  padding-top: 2px;
+  padding-top: 4px;
 }
 
 .tape__actions .btn {
@@ -636,241 +395,70 @@
   padding-inline: 0.6em;
 }
 
-/* price tag clipped to the shelf edge */
-.tape__shelf {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: -46px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 6px 4px 10px;
-  background: var(--cream);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  translate: -50% 0;
-}
-
-.tape__price {
-  padding: 2px 6px 1px;
-  background: var(--yellow);
-  border: 2px solid var(--ink);
-  rotate: -4deg;
+/* the secondary button flips to cream on dark sleeves */
+.tape__actions .btn--ink {
+  --btn-bg: var(--tape-btn, var(--ink));
+  --btn-fg: var(--tape-btn-fg, var(--cream));
 }
 
 .tape[data-sample]::after {
   top: auto;
-  bottom: 70px;
-  right: -10px;
+  bottom: -14px;
+  right: 12px;
 }
 
-/* ---- Per-tape palettes and cover art ------------------------------------- */
-
-/* 01 · Night Market — ink sleeve, string lights, moon, skyline */
-.tape--01 .tape__art {
-  background:
-    radial-gradient(circle at 74% 38%, var(--yellow) 0 34px, transparent 35px),
-    radial-gradient(circle, var(--orange) 0 5px, transparent 6px) 6px 14px / 26px 30px repeat-x,
-    linear-gradient(170deg, transparent 0 18px, rgb(241 235 221 / 0.35) 18px 19px, transparent 19px) 0 0 / 100% 100%,
-    linear-gradient(180deg, #1f1a2a, var(--ink));
+/* ---- Per-tape palettes ---------------------------------------------------- */
+.tape--02,
+.tape--03,
+.tape--04,
+.tape--blank {
+  --tape-btn: var(--ink);
+  --tape-btn-fg: var(--cream);
 }
 
-.tape--01 .tape__art::after {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 48%;
-  background: var(--orange-2);
-  clip-path: polygon(0 100%, 0 42%, 9% 42%, 9% 20%, 17% 20%, 17% 58%, 25% 58%, 25% 8%, 32% 8%, 32% 46%, 41% 46%, 41% 28%, 52% 28%, 52% 62%, 60% 62%, 60% 14%, 68% 14%, 68% 50%, 78% 50%, 78% 32%, 88% 32%, 88% 56%, 100% 56%, 100% 100%);
-}
-
-.tape--01 .tape__art::before {
-  z-index: 1;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 48%;
-  background: radial-gradient(circle, var(--yellow) 0 1.5px, transparent 2px) 3px 4px / 11px 13px;
-  clip-path: polygon(9% 100%, 9% 26%, 17% 26%, 17% 100%, 25% 100%, 25% 14%, 32% 14%, 32% 100%, 60% 100%, 60% 20%, 68% 20%, 68% 100%);
-  opacity: 0.7;
-}
-
-/* 02 · Static Run — cyan sleeve, pixel platforms in static */
 .tape--02 {
   --tape-bg: var(--cyan);
   --tape-fg: var(--ink);
   --tape-band: var(--ink);
   --tape-band-fg: var(--cream);
-  --tape-title: var(--ink);
   --tape-em: var(--ink);
-  --tape-title-shadow: var(--cream);
+  --tape-num: rgb(21 21 21 / 0.18);
 }
 
-.tape--02 .tape__art {
-  background:
-    linear-gradient(var(--ink), var(--ink)) 10% 80% / 36% 14px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 72% 50% / 30% 14px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 100% 86% / 18% 14px no-repeat,
-    linear-gradient(var(--orange), var(--orange)) 22% 58% / 20px 26px no-repeat,
-    linear-gradient(var(--yellow), var(--yellow)) 66% 34% / 12px 12px no-repeat,
-    linear-gradient(var(--yellow), var(--yellow)) 78% 34% / 12px 12px no-repeat,
-    var(--cyan);
-}
-
-.tape--02 .tape__art::after {
-  inset: 0;
-  background: url("../../assets/textures/static.svg") 0 0 / 120px 120px;
-  mix-blend-mode: multiply;
-  opacity: 0.4;
-}
-
-.tape--02 .tape__art::before {
-  z-index: 1;
-  left: 0;
-  right: 0;
-  top: 38%;
-  height: 10px;
-  background: rgb(241 235 221 / 0.8);
-  box-shadow: 0 22px 0 -3px rgb(241 235 221 / 0.5);
-}
-
-.tape--02 .tape__stack li {
-  background: var(--cream);
-}
-
-/* 03 · Batik Net — cream sleeve, geometric batik pattern */
 .tape--03 {
   --tape-bg: var(--cream);
   --tape-fg: var(--ink);
   --tape-band: var(--ink);
   --tape-band-fg: var(--cream);
-  --tape-title: var(--ink);
   --tape-em: var(--orange-2);
-  --tape-title-shadow: var(--yellow);
+  --tape-num: rgb(21 21 21 / 0.14);
 }
 
-.tape--03 .tape__art {
-  background:
-    radial-gradient(circle at 50% 50%, var(--ink) 0 4px, transparent 5px) 0 0 / 44px 44px,
-    radial-gradient(circle at 0 0, var(--orange) 0 14px, transparent 15px) 0 0 / 44px 44px,
-    radial-gradient(circle at 100% 0, var(--orange) 0 14px, transparent 15px) 0 0 / 44px 44px,
-    radial-gradient(circle at 0 100%, var(--orange) 0 14px, transparent 15px) 0 0 / 44px 44px,
-    radial-gradient(circle at 100% 100%, var(--orange) 0 14px, transparent 15px) 0 0 / 44px 44px,
-    radial-gradient(circle at 50% 50%, transparent 0 15px, rgb(21 21 21 / 0.55) 15px 17px, transparent 17px) 22px 22px / 44px 44px,
-    var(--cream-2);
-}
-
-.tape--03 .tape__art::after {
-  right: 14px;
-  bottom: 16px;
-  padding: 4px 8px 3px;
-  content: "acc 0.00";
-  background: var(--ink);
-  color: var(--yellow);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* 04 · Last Train — yellow sleeve, rails converging into the night */
 .tape--04 {
   --tape-bg: var(--yellow);
   --tape-fg: var(--ink);
   --tape-band: var(--ink);
   --tape-band-fg: var(--yellow);
-  --tape-title: var(--ink);
   --tape-em: var(--orange-2);
-  --tape-title-shadow: var(--cream);
+  --tape-num: rgb(21 21 21 / 0.16);
 }
 
-.tape--04 .tape__art {
-  background:
-    radial-gradient(circle at 50% 14%, var(--cream) 0 4px, transparent 5px),
-    linear-gradient(180deg, var(--ink) 0 22%, var(--yellow-2) 22% 100%);
-}
-
-.tape--04 .tape__art::before {
-  left: 0;
-  right: 0;
-  top: 22%;
-  bottom: 0;
-  background: repeating-linear-gradient(180deg, var(--ink) 0 4px, transparent 4px 13px), var(--orange);
-  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
-}
-
-.tape--04 .tape__art::after {
-  left: 50%;
-  top: 22%;
-  bottom: 0;
-  width: 70%;
-  background:
-    linear-gradient(to right, var(--ink) 0 5px, transparent 5px calc(100% - 5px), var(--ink) calc(100% - 5px));
-  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
-  translate: -50% 0;
-}
-
-/* 05 · Channel 06 — ink sleeve, color bars */
 .tape--05 {
   --tape-band: var(--cyan);
   --tape-em: var(--cyan);
-  --tape-title-shadow: var(--orange);
 }
 
-.tape--05 .tape__art {
-  background:
-    linear-gradient(90deg,
-      var(--cream) 0 14.28%,
-      var(--yellow) 14.28% 28.57%,
-      var(--cyan) 28.57% 42.85%,
-      #8fc97c 42.85% 57.14%,
-      #d66a9c 57.14% 71.42%,
-      var(--orange) 71.42% 85.71%,
-      #3e5fb6 85.71% 100%);
-}
-
-.tape--05 .tape__art::after {
-  left: 50%;
-  top: 46%;
-  content: "06";
-  padding: 0 10px;
-  background: var(--ink);
-  border: 3px solid var(--cream);
-  color: var(--cream);
-  font-family: var(--font-graphic);
-  font-size: 40px;
-  line-height: 1.05;
-  translate: -50% -50%;
-}
-
-/* 06 · Blank tape */
 .tape--blank {
   --tape-bg: var(--paper);
   --tape-fg: var(--ink);
   --tape-band: var(--ink);
   --tape-band-fg: var(--cream);
-  --tape-title: var(--ink);
   --tape-em: var(--orange-2);
-  --tape-title-shadow: var(--cream-2);
+  --tape-num: rgb(21 21 21 / 0.12);
 }
 
 .tape--blank .tape__sleeve {
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 16px, rgb(21 21 21 / 0.05) 16px 32px),
-    var(--paper);
   border-style: dashed;
-}
-
-.tape--blank .tape__title {
-  margin-top: 14px;
 }
 
 .tape__blank {
@@ -878,17 +466,16 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 14px;
+  gap: 12px;
   min-height: 150px;
-  border: 3px dashed rgb(21 21 21 / 0.35);
+  border: 2px dashed rgb(21 21 21 / 0.3);
   font-family: var(--font-display);
   font-weight: 800;
   font-style: italic;
-  font-size: 34px;
+  font-size: 30px;
   line-height: 0.9;
   text-align: center;
   text-transform: uppercase;
-  rotate: -2deg;
 }
 
 .tape__blank .rec {
@@ -905,33 +492,30 @@
   z-index: 3;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 10px;
-  width: min(100% - 2 * var(--gutter), 780px);
+  gap: 8px;
+  width: min(100% - 2 * var(--gutter), 760px);
   margin: 0 auto 18px;
-  padding: 9px;
-  background: linear-gradient(180deg, #2c2c2c, #161616);
-  border: var(--stroke-thick) solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 6px 6px 0 var(--ink), inset 0 2px 0 rgb(255 255 255 / 0.1);
+  padding: 8px;
+  background: var(--ink);
+  border-radius: 12px;
 }
 
 .vcr__btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: 46px;
   padding: 0 16px;
-  background: linear-gradient(180deg, #3d3d3d, #262626);
+  background: #2a2a2a;
   color: var(--cream);
-  border: 3px solid #000;
   border-radius: 8px;
-  box-shadow: 0 4px 0 #000, inset 0 1px 0 rgb(255 255 255 / 0.15);
+  box-shadow: 0 3px 0 #000;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: transform var(--dur-1), box-shadow var(--dur-1), background-color var(--dur-1);
+  transition: transform var(--dur-1), box-shadow var(--dur-1), background-color var(--dur-1), color var(--dur-1);
 }
 
 .vcr__btn svg {
@@ -945,12 +529,8 @@
   color: var(--ink);
 }
 
-.vcr__btn:hover svg {
-  color: var(--orange-2);
-}
-
 .vcr__btn:active {
-  transform: translateY(4px);
+  transform: translateY(3px);
   box-shadow: 0 0 0 #000;
 }
 
@@ -962,19 +542,17 @@
     "bar bar bar";
   align-items: center;
   gap: 5px 14px;
+  min-width: 0;
   padding: 7px 12px 8px;
   background: #081211;
-  border: 3px solid #000;
   border-radius: 6px;
-  box-shadow: inset 0 0 18px rgb(100 201 196 / 0.15);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--phosphor);
-  text-shadow: 0 0 6px rgb(100 201 196 / 0.8);
-  min-width: 0;
+  text-shadow: 0 0 6px rgb(100 201 196 / 0.7);
 }
 
 .vcr__mode {
@@ -1002,9 +580,9 @@
 
 .vcr__progress {
   grid-area: bar;
-  height: 6px;
+  height: 4px;
   background: rgb(100 201 196 / 0.18);
-  border-radius: 3px;
+  border-radius: 2px;
   overflow: hidden;
 }
 
@@ -1013,7 +591,6 @@
   width: 100%;
   height: 100%;
   background: var(--cyan);
-  box-shadow: 0 0 8px var(--cyan);
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
@@ -1030,20 +607,19 @@
 }
 
 .archive.is-scrubbed .archive__track {
-  --tape-w: clamp(290px, 23vw, 350px);
+  --tape-w: clamp(290px, 22vw, 340px);
   padding-left: max(var(--gutter), 5vw);
-  padding-right: 22vw;
-  will-change: transform;
+  padding-right: 18vw;
 }
 
 .archive.is-scrubbed .tape__sleeve {
   min-height: 0;
-  height: clamp(470px, calc(100svh - 300px), 640px);
+  height: clamp(460px, calc(100svh - 290px), 620px);
 }
 
 @media (max-height: 820px) {
   .archive.is-scrubbed .tape__still {
-    aspect-ratio: 21 / 9;
+    aspect-ratio: 2 / 1;
   }
 
   .archive.is-scrubbed .tape__desc {
@@ -1052,11 +628,12 @@
   }
 
   .archive.is-scrubbed .tape__title {
-    font-size: 2.5rem;
+    margin-top: 44px;
+    font-size: 2.4rem;
   }
 
   .archive.is-scrubbed .archive__title {
-    font-size: clamp(4rem, 8.5vw, 7.5rem);
+    font-size: clamp(4rem, 8vw, 7rem);
   }
 }
 
@@ -1068,38 +645,32 @@
   }
 
   .archive:not(.is-scrubbed) .archive__track {
-    --tape-w: 320px;
+    --tape-w: 310px;
     flex-wrap: wrap;
+    align-items: stretch;
     justify-content: center;
-    row-gap: 150px;
+    row-gap: 140px;
     width: auto;
     max-width: var(--container);
     margin: 0 auto;
-    padding-top: 130px;
-    padding-bottom: 110px;
+    padding-top: 120px;
+    padding-bottom: 100px;
   }
 
   .archive:not(.is-scrubbed) .archive__track::after {
     display: none;
   }
 
-  .archive:not(.is-scrubbed) .tape::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: -40px;
-    right: -40px;
-    bottom: -36px;
-    height: 36px;
-    background: linear-gradient(180deg, #3a3a3a 0 6px, var(--ink) 6px 100%);
-    border-block: 3px solid var(--ink);
+  /* equal-height sleeves in each row */
+  .archive:not(.is-scrubbed) .tape__case,
+  .archive:not(.is-scrubbed) .tape__sleeve {
+    height: 100%;
   }
 
   .archive:not(.is-scrubbed) .archive__intro {
-    width: 100%;
-    max-width: 980px;
+    flex: 0 0 100%;
+    width: auto;
     margin-bottom: -40px;
-    text-align: left;
   }
 
   .archive:not(.is-scrubbed) .archive__hint,
@@ -1109,10 +680,6 @@
 }
 
 @media (max-width: 899px) {
-  .archive__sign {
-    display: none;
-  }
-
   .archive__intro {
     width: min(84vw, 420px);
   }
@@ -1121,19 +688,11 @@
     font-size: clamp(3.6rem, 17vw, 5.5rem);
   }
 
-  .vcr {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    margin-bottom: 14px;
-  }
-
   .vcr__btn {
     padding: 0 12px;
   }
 
-  .vcr__btn > span:not(.visually-hidden) {
-    display: none;
-  }
-
+  .vcr__btn-text,
   .vcr__counter {
     display: none;
   }
@@ -1158,22 +717,19 @@
 }
 
 .casefile::backdrop {
-  background:
-    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.35) 0 1px, transparent 1px 3px),
-    rgb(10 10 10 / 0.86);
+  background: rgb(10 10 10 / 0.86);
 }
 
 .casefile__frame {
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  width: min(1200px, 100%);
+  width: min(1180px, 100%);
   max-height: calc(100svh - 2 * clamp(10px, 3vw, 36px));
   background: var(--ink);
   color: var(--cream);
-  border: var(--stroke-thick) solid var(--ink);
-  border-radius: 18px;
-  box-shadow: 0 0 0 3px var(--cream), 14px 14px 0 3px var(--orange);
+  border: 2px solid var(--cream);
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -1182,8 +738,7 @@
   align-items: center;
   gap: 16px;
   padding: 10px 10px 10px 18px;
-  background: #0c0c0c;
-  border-bottom: 3px solid var(--ink-3);
+  border-bottom: 1px solid var(--ink-3);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: var(--fs-xs);
@@ -1212,9 +767,8 @@
   padding: 0 16px;
   background: var(--orange);
   color: var(--ink);
-  border: 3px solid #000;
   border-radius: 8px;
-  box-shadow: 0 4px 0 #000;
+  box-shadow: 0 3px 0 #000;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1228,17 +782,16 @@
 
 .casefile__eject:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 #000;
 }
 
 .casefile__eject:active {
-  transform: translateY(4px);
+  transform: translateY(3px);
   box-shadow: 0 0 0 #000;
 }
 
 .casefile__body {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   min-height: 0;
 }
 
@@ -1247,17 +800,15 @@
   align-content: start;
   gap: 14px;
   padding: clamp(14px, 2vw, 24px);
-  background:
-    radial-gradient(circle, rgb(241 235 221 / 0.06) 0 1px, transparent 1.5px) 0 0 / 10px 10px,
-    var(--ink-2);
+  background: var(--ink-2);
   overflow: auto;
 }
 
 .casefile__screen {
   aspect-ratio: 16 / 10;
-  border: 4px solid #000;
-  border-radius: 16px / 20px;
-  box-shadow: 0 0 0 4px #2f2f2f, 0 0 0 7px var(--ink), 0 0 40px rgb(100 201 196 / 0.15);
+  border: 3px solid #000;
+  border-radius: 14px / 18px;
+  box-shadow: 0 0 0 3px #2f2f2f;
 }
 
 .casefile__shot {
@@ -1289,27 +840,26 @@
 }
 
 .casefile__thumb {
-  position: relative;
-  width: 112px;
+  width: 108px;
   aspect-ratio: 16 / 10;
   padding: 0;
   overflow: hidden;
   background: #000;
-  border: 3px solid var(--ink-3);
+  border: 2px solid var(--ink-3);
   border-radius: 6px;
-  transition: border-color var(--dur-1), transform var(--dur-2) var(--ease-back);
+  transition: border-color var(--dur-1), transform var(--dur-2) var(--ease-out);
 }
 
 .casefile__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.6;
+  opacity: 0.55;
   transition: opacity var(--dur-2);
 }
 
 .casefile__thumb:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .casefile__thumb:hover img,
@@ -1324,9 +874,7 @@
 .casefile__sheet {
   position: relative;
   padding: clamp(22px, 3vw, 40px);
-  background:
-    url("../../assets/textures/paper.svg") 0 0 / 300px 300px,
-    var(--paper);
+  background: var(--paper);
   color: var(--ink);
   overflow: auto;
 }
@@ -1336,15 +884,14 @@
   top: 22px;
   right: 22px;
   padding: 6px 12px 4px;
-  border: 4px solid var(--orange-2);
+  border: 3px solid var(--orange-2);
   border-radius: 6px;
   color: var(--orange-2);
   font-family: var(--font-graphic);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   text-transform: uppercase;
-  rotate: 8deg;
-  opacity: 0.85;
+  rotate: 6deg;
   pointer-events: none;
 }
 
@@ -1362,7 +909,7 @@
   padding-right: 120px;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.8rem, 5vw, 4.75rem);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
   line-height: 0.84;
   text-transform: uppercase;
 }
@@ -1374,7 +921,6 @@
 
 .casefile__desc {
   max-width: 58ch;
-  font-size: var(--fs-body);
 }
 
 .casefile__h {
@@ -1392,8 +938,8 @@
 .casefile__h::after {
   content: "";
   flex: 1;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 10px);
+  height: 1px;
+  background: rgb(21 21 21 / 0.3);
 }
 
 .casefile__stack {
@@ -1404,22 +950,13 @@
 
 .casefile__stack li {
   padding: 6px 10px 5px;
-  background: var(--yellow);
-  border: var(--stroke) solid var(--ink);
-  box-shadow: var(--shadow-hard-sm);
+  background: var(--ink);
+  color: var(--cream);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: var(--fs-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.casefile__stack li:nth-child(3n + 2) {
-  background: var(--cyan);
-}
-
-.casefile__stack li:nth-child(3n + 3) {
-  background: var(--cream);
 }
 
 .casefile__cols {

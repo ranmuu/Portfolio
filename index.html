@@ -10,25 +10,28 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Your Name — CH.06 Personal Broadcast">
   <meta property="og:description" content="Computer Science student and developer from Indonesia. Now broadcasting: web apps, games and ML experiments.">
-  <!-- <meta property="og:image" content="https://your-domain.dev/assets/misc/og-cover.png"> -->
   <link rel="icon" href="assets/misc/favicon.svg" type="image/svg+xml">
 
   <script>
-    /* Runs before first paint: feature flags + boot failsafe. */
+    /* Runs before first paint: motion preference, boot flag and a failsafe. */
     (function () {
       var root = document.documentElement;
       root.classList.remove('no-js');
       root.classList.add('js');
       var stored = null;
-      try { stored = localStorage.getItem('ch06:fx'); } catch (e) {}
+      var booted = false;
+      try {
+        stored = localStorage.getItem('ch06:fx');
+        booted = sessionStorage.getItem('ch06:booted') === '1';
+      } catch (e) {}
       var osReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var reduced = stored ? stored === 'off' : osReduce;
       root.classList.add(reduced ? 'is-reduced' : 'is-animated');
-      var deep = location.hash && location.hash.length > 1;
-      if (!reduced && !deep) root.classList.add('is-booting');
-      /* If scripts fail to load, never leave the boot screen up. */
+      var deepLink = location.hash && location.hash.length > 1;
+      if (!reduced && !deepLink && !booted) root.classList.add('is-booting');
+      /* If the scripts fail to load, never leave the boot screen up. */
       window.setTimeout(function () {
-        if (!window.__CH06_READY__) root.classList.remove('is-booting');
+        if (!window.CH06_READY) root.classList.remove('is-booting');
       }, 6000);
     })();
   </script>
@@ -36,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -47,42 +50,69 @@
   <link rel="stylesheet" href="css/sections/inventory.css">
   <link rel="stylesheet" href="css/sections/archive.css">
   <link rel="stylesheet" href="css/sections/signoff.css">
+
+  <!-- Libraries from CDN. If they fail to load, the site falls back to a static layout. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3/dist/lenis.min.js"></script>
+  <!-- Site scripts: classic scripts (not modules) so the page also works when opened straight from disk. -->
+  <script defer src="js/core.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/boot.js"></script>
+  <script defer src="js/hero.js"></script>
+  <script defer src="js/sections.js"></script>
+  <script defer src="js/archive.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
 
 <body>
+  <!-- Icon sprite (inline so icons work when the page is opened from disk). Master copy: assets/icons/sprite.svg -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.2v15.6L20 12z" /></symbol>
+    <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M11.5 5.5v13L2.5 12zM21.5 5.5v13l-9-6.5z" /></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M12.5 5.5v13l9-6.5zM2.5 5.5v13l9-6.5z" /></symbol>
+    <symbol id="i-eject" viewBox="0 0 24 24"><path d="M12 3.5l8.5 9.5h-17zM3.5 15.5h17V19h-17z" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M5 16V4.5A1.5 1.5 0 0 1 6.5 3H16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M5 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM3 9.4h4V21H3zM9.4 9.4h3.8V11h.06c.53-.95 1.83-1.96 3.77-1.96 4.03 0 4.77 2.55 4.77 5.87V21h-3.97v-5.4c0-1.29-.02-2.95-1.85-2.95-1.85 0-2.13 1.4-2.13 2.85V21H9.4z" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.8" y="5" width="18.4" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M3.5 6.2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" /></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.2 6.5h9.6a5 5 0 0 1 4.9 4.1l.95 5.3a2.7 2.7 0 0 1-4.6 2.3L15.4 15H8.6l-2.65 3.2a2.7 2.7 0 0 1-4.6-2.3l.95-5.3a5 5 0 0 1 4.9-4.1zM7.3 9.2v1.9H5.4v1.8h1.9v1.9h1.8v-1.9H11v-1.8H9.1V9.2zm9.5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm-2 2.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z" /></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.4" /><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.4" /><circle cx="17.3" cy="6.7" r="1.45" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8.2L19 7.3V21.5H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" /><path d="M14 2.5v5h5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="2.2" /></symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===================== BOOT SEQUENCE ===================== -->
   <div class="boot" data-boot>
     <canvas class="boot__static" data-boot-static aria-hidden="true"></canvas>
-    <div class="boot__standby" data-boot-standby aria-hidden="true">
-      <span class="boot__led"></span><span>Standby</span>
-    </div>
+    <div class="boot__standby" data-boot-standby aria-hidden="true"><span class="boot__led"></span>Standby</div>
     <div class="boot__osd" data-boot-osd aria-hidden="true">
       <span class="boot__osd-ch">CH 06</span>
       <span class="boot__osd-msg" data-boot-msg>Searching signal</span>
-      <span class="boot__osd-bars"><i></i><i></i><i></i><i></i><i></i></span>
     </div>
     <button class="boot__skip" type="button" data-boot-skip>Skip intro <span aria-hidden="true">▶▶</span></button>
   </div>
 
-  <!-- Channel-switch OSD + static burst -->
+  <!-- Channel-change OSD + static burst -->
   <div class="channel-flash" data-channel-flash aria-hidden="true">
     <canvas class="channel-flash__static" data-channel-static></canvas>
-    <div class="channel-flash__osd">
+    <div class="channel-flash__osd" data-channel-osd>
       <span class="channel-flash__num" data-channel-num>CH 01</span>
       <span class="channel-flash__label" data-channel-label>On Air</span>
     </div>
   </div>
 
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" data-cursor-el aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label" data-cursor-label></span></div>
+  <div class="cursor-label" data-cursor-label aria-hidden="true"></div>
 
   <!-- ===================== HEADER ===================== -->
-  <header class="site-header" data-header>
+  <header class="site-header">
     <a class="brand" href="#on-air" data-nav-link>
       <span class="brand__ch">CH.06</span>
-      <span class="brand__name">Your Name<span class="brand__tld">.TV</span></span>
+      <span class="brand__name">Your Name</span>
     </a>
 
     <nav class="channel-nav" aria-label="Sections">
@@ -98,63 +128,58 @@
     <div class="header-status" aria-hidden="true">
       <span class="rec"><span class="rec__dot"></span>Rec</span>
       <span class="header-status__clock" data-clock>--:--:--</span>
-      <span class="header-status__tz" data-tz-label>WIB</span>
+      <span class="header-status__tz">WIB</span>
     </div>
 
-    <button class="fx-switch" type="button" data-fx-toggle aria-pressed="true" aria-label="Animations and visual effects">
-      <span class="fx-switch__label" aria-hidden="true">FX</span>
+    <button class="fx-switch" type="button" data-fx-toggle aria-pressed="true">
+      <span class="fx-switch__label">FX</span>
+      <span class="visually-hidden">Animations and visual effects</span>
       <span class="fx-switch__track" aria-hidden="true"><span class="fx-switch__thumb"></span></span>
     </button>
 
     <button class="guide-btn" type="button" data-guide-open aria-haspopup="dialog" aria-controls="guide">
       <span class="guide-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>CH Guide</span>
+      <span class="guide-btn__text">Guide</span>
     </button>
 
     <div class="site-header__progress" aria-hidden="true"><span data-progress></span></div>
   </header>
 
   <!-- Mobile program guide -->
-  <dialog class="guide" id="guide" aria-labelledby="guide-title" data-lenis-prevent>
+  <dialog class="guide" id="guide" aria-labelledby="guide-title" data-guide data-lenis-prevent>
     <div class="guide__panel">
       <div class="guide__head">
         <p class="guide__kicker">Tonight on CH.06</p>
         <h2 class="guide__title" id="guide-title">Program guide</h2>
         <button class="guide__close" type="button" data-guide-close aria-label="Close program guide">
-          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#close"></use></svg>
+          <svg aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
       </div>
       <ol class="guide__list">
-        <li><a href="#on-air" data-nav-link><span class="guide__time">20:00</span><span class="guide__ch">01</span><span class="guide__name">On Air</span><span class="guide__desc">Personal broadcast</span></a></li>
-        <li><a href="#profile" data-nav-link><span class="guide__time">20:15</span><span class="guide__ch">02</span><span class="guide__name">Profile</span><span class="guide__desc">Who's on air?</span></a></li>
-        <li><a href="#inventory" data-nav-link><span class="guide__time">20:30</span><span class="guide__ch">03</span><span class="guide__name">Inventory</span><span class="guide__desc">Equipment &amp; skills</span></a></li>
-        <li><a href="#archive" data-nav-link><span class="guide__time">21:00</span><span class="guide__ch">04</span><span class="guide__name">Archive</span><span class="guide__desc">Projects on tape</span></a></li>
-        <li><a href="#sign-off" data-nav-link><span class="guide__time">23:55</span><span class="guide__ch">05</span><span class="guide__name">Sign-off</span><span class="guide__desc">Contact</span></a></li>
+        <li><a href="#on-air" data-nav-link><span class="guide__ch">01</span><span class="guide__name">On Air</span><span class="guide__desc">Personal broadcast</span></a></li>
+        <li><a href="#profile" data-nav-link><span class="guide__ch">02</span><span class="guide__name">Profile</span><span class="guide__desc">Who's on air?</span></a></li>
+        <li><a href="#inventory" data-nav-link><span class="guide__ch">03</span><span class="guide__name">Inventory</span><span class="guide__desc">Equipment &amp; skills</span></a></li>
+        <li><a href="#archive" data-nav-link><span class="guide__ch">04</span><span class="guide__name">Archive</span><span class="guide__desc">Projects on tape</span></a></li>
+        <li><a href="#sign-off" data-nav-link><span class="guide__ch">05</span><span class="guide__name">Sign-off</span><span class="guide__desc">Contact</span></a></li>
       </ol>
     </div>
   </dialog>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ===================== CH.01 HERO ===================== -->
-    <section class="hero" id="on-air" data-section data-channel="01" data-channel-label="On Air" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="hero__halftone" data-depth="14"></div>
-        <div class="hero__band" data-depth="24"><span></span></div>
-        <div class="hero__ghost" data-depth="8">On Air</div>
-        <span class="crop crop--tl"></span>
-        <span class="crop crop--br"></span>
-      </div>
+    <section class="hero" id="on-air" tabindex="-1" data-section data-channel="01" data-channel-label="On Air" aria-labelledby="hero-title">
+      <div class="hero__band" aria-hidden="true"></div>
 
       <div class="hero__inner">
         <div class="hero__copy" data-hero-copy>
           <p class="hero__kicker" data-hero-in>
             <span class="live-dot" aria-hidden="true"></span>
-            <span data-scramble>Live · Channel 06 · Personal broadcast</span>
+            <span>Live · CH.06 · Personal broadcast</span>
           </p>
 
           <!-- EDIT: your name (two lines) -->
-          <h1 class="hero__title" id="hero-title">
+          <h1 class="hero__title" id="hero-title" tabindex="-1" data-hero-title>
             <span class="hero__line hero__line--1" data-split>Your</span>
             <span class="hero__line hero__line--2" data-split>Name</span>
           </h1>
@@ -163,16 +188,14 @@
           <p class="visually-hidden">Computer Science student and developer from Indonesia, building web apps, games and machine-learning experiments.</p>
 
           <ul class="hero__roles" aria-label="Roles">
-            <li class="tag tag--yellow" data-hero-in>CS Student</li>
-            <li class="tag tag--cyan" data-hero-in>Developer</li>
-            <li class="tag tag--cream" data-hero-in>
-              <svg class="tag__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg>Indonesia
-            </li>
+            <li class="tag" data-hero-in>CS student</li>
+            <li class="tag" data-hero-in>Developer</li>
+            <li class="tag" data-hero-in><svg class="tag__icon" aria-hidden="true"><use href="#i-pin"></use></svg>Indonesia</li>
           </ul>
 
           <div class="hero__actions" data-hero-in>
             <a class="btn btn--play" href="#archive" data-nav-link data-cursor="Play">
-              <span class="btn__icon" aria-hidden="true"><svg><use href="assets/icons/sprite.svg#play"></use></svg></span>
+              <span class="btn__icon" aria-hidden="true"><svg><use href="#i-play"></use></svg></span>
               <span class="btn__text">
                 <span class="btn__label">Press play</span>
                 <span class="btn__sub">Explore the archive</span>
@@ -196,7 +219,7 @@
               <div class="tv__bezel">
                 <div class="tv__screen crt" data-tv-screen>
                   <div class="crt__content" data-tv-content aria-hidden="true">
-                    <!-- Program 0: introduction -->
+                    <!-- Program 1: introduction -->
                     <div class="program program--intro is-active" data-program>
                       <div class="osd osd--top">
                         <span class="rec"><span class="rec__dot"></span>Rec</span>
@@ -209,19 +232,16 @@
                       </div>
                       <div class="osd osd--bottom">
                         <span>▶ Play · SP</span>
-                        <span class="osd__stack">
-                          <span data-timecode>00:00:00:00</span>
-                          <span data-date>--- -- ----</span>
-                        </span>
+                        <span class="osd__stack"><span data-timecode>00:00:00:00</span><span data-date>--- -- ----</span></span>
                       </div>
                     </div>
-                    <!-- Program 1: color bars -->
+                    <!-- Program 2: color bars -->
                     <div class="program program--bars" data-program>
                       <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                       <div class="bars bars--low"><i></i><i></i><i></i><i></i></div>
                       <p class="program__plate">Please stand by</p>
                     </div>
-                    <!-- Program 2: no signal / mascot -->
+                    <!-- Program 3: no signal -->
                     <div class="program program--nosignal" data-program>
                       <img class="program__mascot" src="assets/decor/mascot-telly.svg" width="120" height="120" alt="">
                       <p class="program__nosignal">No signal<span class="caret"></span></p>
@@ -229,7 +249,8 @@
                     </div>
                   </div>
                   <div class="crt__static" data-tv-static></div>
-                  <div class="crt__flash" data-tv-flash></div>
+                  <div class="crt__static crt__static--signal" data-tv-signal></div>
+                  <div class="crt__flash"></div>
                   <div class="crt__scanlines"></div>
                   <div class="crt__rollbar"></div>
                   <div class="crt__vignette"></div>
@@ -239,7 +260,7 @@
 
               <div class="tv__panel">
                 <span class="tv__brand">Televox</span>
-                <button class="tv__knob" type="button" data-tv-knob aria-label="Turn the TV channel knob" data-cursor="Turn">
+                <button class="tv__knob" type="button" data-tv-knob aria-label="Change the channel on the TV" data-cursor="Turn">
                   <span class="tv__knob-cap"></span>
                 </button>
                 <span class="tv__label">Channel</span>
@@ -254,53 +275,34 @@
             <div class="tv__shadow" aria-hidden="true"></div>
           </div>
 
-          <!-- Text stickers are inline SVG so they can use the page fonts -->
-          <svg class="hero__sticker hero__sticker--rewind" data-sticker viewBox="0 0 200 200" aria-hidden="true">
+          <!-- The one sticker in the hero. Inline SVG so it can use the page fonts. -->
+          <svg class="hero__sticker" data-hero-sticker viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="rewind-ring" d="M100,100 m-73,0 a73,73 0 1,1 146,0 a73,73 0 1,1 -146,0" /></defs>
             <circle cx="100" cy="100" r="95" fill="#f1ebdd" stroke="#151515" stroke-width="6" />
             <circle cx="100" cy="100" r="56" fill="#f05a28" stroke="#151515" stroke-width="5" />
-            <text class="sticker-text" font-size="19" fill="#151515"><textPath href="#rewind-ring" textLength="452" lengthAdjust="spacing">BE KIND ★ PLEASE REWIND ★ BE KIND ★ REWIND ★</textPath></text>
+            <text class="sticker-text" font-size="19" fill="#151515"><textPath href="#rewind-ring" textLength="452" lengthAdjust="spacing">BE KIND • PLEASE REWIND • BE KIND • REWIND •</textPath></text>
             <path d="M97 78v44L65 100zM133 78v44l-32-22z" fill="#151515" />
           </svg>
-          <svg class="hero__sticker hero__sticker--new" data-sticker viewBox="0 0 200 200" aria-hidden="true">
-            <polygon points="100.0,6.0 114.8,25.5 136.0,13.2 142.2,36.8 166.5,33.5 163.2,57.8 186.8,64.0 174.5,85.2 194.0,100.0 174.5,114.8 186.8,136.0 163.2,142.2 166.5,166.5 142.2,163.2 136.0,186.8 114.8,174.5 100.0,194.0 85.2,174.5 64.0,186.8 57.8,163.2 33.5,166.5 36.8,142.2 13.2,136.0 25.5,114.8 6.0,100.0 25.5,85.2 13.2,64.0 36.8,57.8 33.5,33.5 57.8,36.8 64.0,13.2 85.2,25.5" fill="#e9d83d" stroke="#151515" stroke-width="6" stroke-linejoin="round" />
-            <g transform="rotate(-10 100 100)">
-              <text class="sticker-text" x="100" y="104" text-anchor="middle" font-size="50" fill="#151515">NEW!</text>
-              <text class="sticker-mono" x="100" y="134" text-anchor="middle" font-size="15" fill="#151515" letter-spacing="2">ON TAPE</text>
-            </g>
-          </svg>
-          <span class="tape-strip hero__tape" data-sticker aria-hidden="true"></span>
-          <span class="hero__note" data-sticker aria-hidden="true">← that's me, live</span>
         </div>
       </div>
 
       <div class="hero__meta" data-hero-in aria-hidden="true">
         <span>Signal <b class="signal-bars"><i></i><i></i><i></i><i></i><i></i></b></span>
-        <span>480i · Stereo · Hi-Fi</span>
+        <span>480i · Stereo</span>
         <span>Live from Indonesia</span>
-        <span><span data-clock>--:--:--</span> <span data-tz-label>WIB</span></span>
+        <span><span data-clock>--:--:--</span> WIB</span>
       </div>
 
-      <div class="ticker ticker--orange hero__ticker" aria-hidden="true">
+      <div class="ticker hero__ticker" data-hero-ticker aria-hidden="true">
         <div class="ticker__track">
-          <span class="ticker__group">Now broadcasting <b>★</b> Your Name <b>★</b> Computer Science student <b>★</b> Web · Games · Machine learning <b>★</b> Stay tuned <b>★</b></span>
-          <span class="ticker__group">Now broadcasting <b>★</b> Your Name <b>★</b> Computer Science student <b>★</b> Web · Games · Machine learning <b>★</b> Stay tuned <b>★</b></span>
+          <span class="ticker__group">Now broadcasting <i class="ticker__sep"></i> Your Name <i class="ticker__sep"></i> Computer Science student <i class="ticker__sep"></i> Web · Games · Machine learning <i class="ticker__sep"></i> Stay tuned <i class="ticker__sep"></i></span>
+          <span class="ticker__group">Now broadcasting <i class="ticker__sep"></i> Your Name <i class="ticker__sep"></i> Computer Science student <i class="ticker__sep"></i> Web · Games · Machine learning <i class="ticker__sep"></i> Stay tuned <i class="ticker__sep"></i></span>
         </div>
       </div>
     </section>
 
     <!-- ===================== CH.02 PROFILE ===================== -->
-    <section class="profile" id="profile" data-section data-channel="02" data-channel-label="Profile" aria-labelledby="profile-title">
-      <svg class="tear tear--top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 48V22l38 9 41-17 33 12 52-15 29 16 47-13 36 9 44-18 31 15 58-11 26 14 49-16 40 12 35-9 52 15 27-14 46 10 38-13 44 16 33-10 50 12 31-15 42 11 37-8 48 14 29-12 45 9 36-14 40 16 32-9 41 12V48z" />
-      </svg>
-
-      <div class="profile__bg" aria-hidden="true">
-        <div class="profile__marquee" data-marquee>
-          <span>Profile — Personal broadcast — Profile — Personal broadcast — </span>
-        </div>
-      </div>
-
+    <section class="profile" id="profile" tabindex="-1" data-section data-channel="02" data-channel-label="Profile" aria-labelledby="profile-title">
       <div class="container">
         <header class="section-head">
           <span class="section-head__num" aria-hidden="true">02</span>
@@ -311,36 +313,28 @@
 
         <div class="profile__grid">
           <figure class="idcard" data-idcard>
-            <div class="idcard__frame" data-idcard-frame>
+            <div class="idcard__frame">
               <span class="idcard__label">Agent file · 01</span>
               <span class="idcard__ch" aria-hidden="true">06</span>
-              <!-- EDIT: replace with your own character art or portrait (assets/characters/) -->
-              <img class="idcard__art" src="assets/characters/character-placeholder.svg" width="480" height="640" alt="Placeholder for character artwork or a portrait">
+              <!-- EDIT: replace with your own artwork or portrait (assets/characters/) -->
+              <img class="idcard__art" data-idcard-art src="assets/characters/character-placeholder.svg" width="480" height="640" alt="Placeholder for character artwork or a portrait">
               <div class="idcard__strip">
                 <span class="idcard__name">Your Name</span>
-                <span class="idcard__role">CS Student · ID</span>
+                <span class="idcard__role">CS student · ID</span>
               </div>
-              <img class="idcard__barcode" src="assets/decor/barcode.svg" width="40" height="160" alt="">
             </div>
-            <span class="tape-strip idcard__tape idcard__tape--l" aria-hidden="true"></span>
-            <span class="tape-strip idcard__tape idcard__tape--r" aria-hidden="true"></span>
-            <img class="idcard__stamp" data-sticker src="assets/decor/stamp-indonesia.svg" width="150" height="150" alt="">
+            <img class="idcard__stamp" data-stamp src="assets/decor/stamp-indonesia.svg" width="150" height="150" alt="">
           </figure>
 
           <div class="dossier">
-            <div class="hello-tag" data-sticker aria-hidden="true">
-              <span class="hello-tag__top"><b>Hello</b> my name is</span>
-              <span class="hello-tag__name">Your Name</span>
-            </div>
-
             <p class="dossier__label">Broadcast profile</p>
             <!-- EDIT: profile rows -->
             <dl class="dossier__rows">
-              <div class="dossier__row"><dt>Name</dt><dd data-decode>Your Name</dd></div>
-              <div class="dossier__row"><dt>Class</dt><dd data-decode>Computer Science student</dd></div>
-              <div class="dossier__row"><dt>Base</dt><dd data-decode>Indonesia · UTC+7</dd></div>
-              <div class="dossier__row" data-sample><dt>Campus</dt><dd data-decode>[Your university]</dd></div>
-              <div class="dossier__row"><dt>Frequency</dt><dd data-decode>Web · Games · ML · Design</dd></div>
+              <div class="dossier__row"><dt>Name</dt><dd><span data-decode>Your Name</span></dd></div>
+              <div class="dossier__row"><dt>Class</dt><dd><span data-decode>Computer Science student</span></dd></div>
+              <div class="dossier__row"><dt>Base</dt><dd><span data-decode>Indonesia · UTC+7</span></dd></div>
+              <div class="dossier__row" data-sample><dt>Campus</dt><dd><span data-decode>[Your university]</span></dd></div>
+              <div class="dossier__row"><dt>Frequency</dt><dd><span data-decode>Web · Games · ML · Design</span></dd></div>
               <div class="dossier__row"><dt>Status</dt><dd><span class="live-dot" aria-hidden="true"></span><span data-decode>Broadcasting</span></dd></div>
             </dl>
 
@@ -350,21 +344,14 @@
               <p>I split my time between web and app development, small games and machine-learning experiments, and I care about how software <em>feels</em> as much as how it works. Off-air you'll find me <span class="placeholder-text">[your hobbies here]</span>.</p>
             </div>
           </div>
-
-          <figure class="polaroid" data-polaroid>
-            <span class="tape-strip polaroid__tape" aria-hidden="true"></span>
-            <!-- EDIT: replace with a photo of you (assets/characters/) -->
-            <img src="assets/characters/photo-placeholder.svg" width="400" height="460" alt="Placeholder for a photo" loading="lazy" decoding="async">
-            <figcaption>fig.01 — me, probably debugging</figcaption>
-          </figure>
         </div>
 
-        <!-- Interests / areas of development as an FM tuner -->
+        <!-- EDIT: interests / areas of development -->
         <div class="tuner" data-tuner>
           <div class="tuner__head">
             <h3 class="tuner__title">Tuned frequencies</h3>
             <p class="tuner__sub">Interests &amp; areas of development</p>
-            <span class="tuner__band" aria-hidden="true">FM · 88—108 MHz</span>
+            <span class="tuner__band" aria-hidden="true">FM 88–108</span>
           </div>
           <div class="tuner__scale" aria-hidden="true">
             <div class="tuner__ticks"></div>
@@ -372,22 +359,22 @@
             <div class="tuner__needle" data-tuner-needle></div>
           </div>
           <ol class="tuner__stations">
-            <li class="station station--cyan" data-station>
+            <li class="station" data-station data-freq="90.1">
               <span class="station__freq">90.1 <small>FM</small></span>
               <h4 class="station__name">Web &amp; app development</h4>
               <p class="station__desc">Interfaces, front-end craft and full-stack apps.</p>
             </li>
-            <li class="station station--yellow" data-station>
+            <li class="station" data-station data-freq="95.3">
               <span class="station__freq">95.3 <small>FM</small></span>
               <h4 class="station__name">Game development</h4>
               <p class="station__desc">Small games, game feel and playful systems.</p>
             </li>
-            <li class="station station--orange" data-station>
+            <li class="station" data-station data-freq="100.7">
               <span class="station__freq">100.7 <small>FM</small></span>
               <h4 class="station__name">Machine learning &amp; data</h4>
               <p class="station__desc">Models, datasets and turning data into answers.</p>
             </li>
-            <li class="station station--cream" data-station>
+            <li class="station" data-station data-freq="105.9">
               <span class="station__freq">105.9 <small>FM</small></span>
               <h4 class="station__name">Creative &amp; design</h4>
               <p class="station__desc">Visual design, motion and creative coding.</p>
@@ -398,17 +385,13 @@
     </section>
 
     <!-- ===================== CH.03 INVENTORY ===================== -->
-    <section class="inventory" id="inventory" data-section data-channel="03" data-channel-label="Inventory" aria-labelledby="inventory-title">
-      <div class="inventory__bg" aria-hidden="true">
-        <div class="inventory__ghost" data-ghost>Inventory</div>
-      </div>
-
+    <section class="inventory" id="inventory" tabindex="-1" data-section data-channel="03" data-channel-label="Inventory" aria-labelledby="inventory-title">
       <div class="container">
-        <header class="section-head section-head--inventory" data-crt>
+        <header class="section-head section-head--inventory">
           <span class="section-head__num" aria-hidden="true">03</span>
           <p class="section-head__kicker" data-scramble>CH.03 · Equipment inventory</p>
           <h2 class="section-head__title" id="inventory-title" data-split>Equipment <em>inventory</em></h2>
-          <p class="section-head__meta">Loadout · 05 categories · <span data-item-total>27</span> items · No levels, just gear</p>
+          <p class="section-head__meta">Loadout · 05 categories · <span data-item-total>27</span> items</p>
         </header>
 
         <nav class="inv-tabs" aria-label="Inventory categories">
@@ -426,28 +409,25 @@
               <div class="crt__scanlines"></div>
               <div class="crt__vignette"></div>
             </div>
-            <p class="inspector__kicker">Item detail</p>
+            <p class="inspector__kicker" data-inspector-cat>Item detail</p>
             <p class="inspector__name" data-inspector-name>Hover an item</p>
             <dl class="inspector__rows">
               <div><dt>Type</dt><dd data-inspector-type>—</dd></div>
               <div><dt>Slot</dt><dd data-inspector-slot>—</dd></div>
               <div><dt>Note</dt><dd data-inspector-note>Point at any slot to inspect it.</dd></div>
             </dl>
-            <p class="inspector__status"><span class="live-dot"></span>Inventory synced</p>
           </aside>
 
+          <!-- EDIT: skills. Each <li class="slot"> is one item; data-note (optional) shows in the item detail panel.
+               data-capacity sets how many slots the case has; empty slots are drawn automatically.
+               Remove data-sample from a case once its items are real. -->
           <div class="cases">
-            <!-- EDIT: skills. Each <li class="slot"> is one item. data-note is optional (shown in the inspector).
-                 Remove data-sample from a case once its items are real. -->
-
-            <!-- CAT.01 Programming languages -->
-            <article class="case case--cartridge" id="inv-languages" data-case data-capacity="8" data-sample aria-labelledby="inv-languages-title">
+            <article class="case case--solid case--yellow" id="inv-languages" data-case data-capacity="8" data-type="Cartridge" data-sample aria-labelledby="inv-languages-title">
               <header class="case__head">
                 <span class="case__cat">Cat.01</span>
-                <h3 class="case__title" id="inv-languages-title">Programming languages</h3>
                 <span class="case__type">Cartridge rack</span>
-                <span class="case__meter" aria-hidden="true"><span data-meter></span></span>
-                <span class="case__count" data-count>06/08</span>
+                <h3 class="case__title" id="inv-languages-title">Programming languages</h3>
+                <span class="case__count"><b data-count>6</b> items</span>
               </header>
               <ul class="case__slots">
                 <li class="slot" data-note=""><span class="slot__code" aria-hidden="true">PY</span><span class="slot__name">Python</span></li>
@@ -459,15 +439,12 @@
               </ul>
             </article>
 
-            <!-- CAT.02 Web & app development -->
-            <article class="case case--window" id="inv-web" data-case data-capacity="8" data-sample aria-labelledby="inv-web-title">
+            <article class="case case--line case--cyan" id="inv-web" data-case data-capacity="8" data-type="Module" data-sample aria-labelledby="inv-web-title">
               <header class="case__head">
                 <span class="case__cat">Cat.02</span>
+                <span class="case__type">Module bay</span>
                 <h3 class="case__title" id="inv-web-title">Web &amp; app development</h3>
-                <span class="case__type">modules.exe</span>
-                <span class="case__winbtns" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="case__meter" aria-hidden="true"><span data-meter></span></span>
-                <span class="case__count" data-count>06/08</span>
+                <span class="case__count"><b data-count>6</b> items</span>
               </header>
               <ul class="case__slots">
                 <li class="slot" data-note=""><span class="slot__code" aria-hidden="true">&lt;/&gt;</span><span class="slot__name">HTML &amp; CSS</span></li>
@@ -479,16 +456,13 @@
               </ul>
             </article>
 
-            <!-- CAT.03 Game development -->
-            <article class="case case--tokens" id="inv-game" data-case data-capacity="6" data-sample aria-labelledby="inv-game-title">
+            <article class="case case--solid case--orange" id="inv-game" data-case data-capacity="6" data-type="Token" data-sample aria-labelledby="inv-game-title">
               <header class="case__head">
                 <span class="case__cat">Cat.03</span>
-                <h3 class="case__title" id="inv-game-title">Game development</h3>
                 <span class="case__type">Arcade tokens</span>
-                <span class="case__meter" aria-hidden="true"><span data-meter></span></span>
-                <span class="case__count" data-count>04/06</span>
+                <h3 class="case__title" id="inv-game-title">Game development</h3>
+                <span class="case__count"><b data-count>4</b> items</span>
               </header>
-              <p class="case__insert" aria-hidden="true">Insert coin</p>
               <ul class="case__slots">
                 <li class="slot" data-note=""><span class="slot__code" aria-hidden="true">UNI</span><span class="slot__name">Unity</span></li>
                 <li class="slot" data-note=""><span class="slot__code" aria-hidden="true">GDT</span><span class="slot__name">Godot</span></li>
@@ -497,18 +471,13 @@
               </ul>
             </article>
 
-            <!-- CAT.04 Machine learning & data science -->
-            <article class="case case--analyzer" id="inv-ml" data-case data-capacity="8" data-sample aria-labelledby="inv-ml-title">
+            <article class="case case--line case--cream" id="inv-ml" data-case data-capacity="8" data-type="Signal" data-sample aria-labelledby="inv-ml-title">
               <header class="case__head">
                 <span class="case__cat">Cat.04</span>
-                <h3 class="case__title" id="inv-ml-title">Machine learning &amp; data science</h3>
                 <span class="case__type">Signal analyzer</span>
-                <span class="case__meter" aria-hidden="true"><span data-meter></span></span>
-                <span class="case__count" data-count>06/08</span>
+                <h3 class="case__title" id="inv-ml-title">Machine learning &amp; data science</h3>
+                <span class="case__count"><b data-count>6</b> items</span>
               </header>
-              <svg class="case__wave" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
-                <path data-wave d="M0 40 Q 25 10 50 40 T 100 40 T 150 40 T 200 40 T 250 40 T 300 40 T 350 40 T 400 40 T 450 40 T 500 40 T 550 40 T 600 40" />
-              </svg>
               <ul class="case__slots">
                 <li class="slot" data-note=""><span class="slot__code" aria-hidden="true">NP</span><span class="slot__name">NumPy</span></li>
                 <li class="slot" data-note=""><span class="slot__code" aria-hidden="true">PD</span><span class="slot__name">Pandas</span></li>
@@ -519,14 +488,12 @@
               </ul>
             </article>
 
-            <!-- CAT.05 Creative & design tools -->
-            <article class="case case--stickers" id="inv-creative" data-case data-capacity="8" data-sample aria-labelledby="inv-creative-title">
+            <article class="case case--solid case--cream case--wide" id="inv-creative" data-case data-capacity="10" data-type="Sticker" data-sample aria-labelledby="inv-creative-title">
               <header class="case__head">
                 <span class="case__cat">Cat.05</span>
-                <h3 class="case__title" id="inv-creative-title">Creative &amp; design tools</h3>
                 <span class="case__type">Sticker sheet</span>
-                <span class="case__meter" aria-hidden="true"><span data-meter></span></span>
-                <span class="case__count" data-count>05/08</span>
+                <h3 class="case__title" id="inv-creative-title">Creative &amp; design tools</h3>
+                <span class="case__count"><b data-count>5</b> items</span>
               </header>
               <ul class="case__slots">
                 <li class="slot" data-note=""><span class="slot__code" aria-hidden="true">FG</span><span class="slot__name">Figma</span></li>
@@ -541,53 +508,23 @@
       </div>
     </section>
 
-    <!-- Commercial break between inventory and archive -->
-    <div class="break" data-break aria-hidden="true">
-      <div class="break__wipe" data-break-wipe></div>
-      <div class="ticker ticker--yellow break__a" data-velocity-skew>
-        <div class="ticker__track">
-          <span class="ticker__group">Commercial break <b>★</b> Be kind, rewind <b>★</b> No late fees <b>★</b> Open 24/7 <b>★</b> New tapes every semester <b>★</b></span>
-          <span class="ticker__group">Commercial break <b>★</b> Be kind, rewind <b>★</b> No late fees <b>★</b> Open 24/7 <b>★</b> New tapes every semester <b>★</b></span>
-        </div>
-      </div>
-      <div class="ticker ticker--ink ticker--reverse break__b" data-velocity-skew>
-        <div class="ticker__track">
-          <span class="ticker__group">Now entering the archive <b>▶▶</b> Video rental <b>▶▶</b> Projects on tape <b>▶▶</b> Handle with care <b>▶▶</b></span>
-          <span class="ticker__group">Now entering the archive <b>▶▶</b> Video rental <b>▶▶</b> Projects on tape <b>▶▶</b> Handle with care <b>▶▶</b></span>
-        </div>
-      </div>
-    </div>
-
     <!-- ===================== CH.04 ARCHIVE ===================== -->
-    <section class="archive" id="archive" data-section data-channel="04" data-channel-label="Archive" aria-labelledby="archive-title">
-      <div class="archive__bg" aria-hidden="true">
-        <div class="archive__ghost" data-archive-ghost>Video rental · Video rental ·</div>
-        <div class="archive__sign"><span class="archive__neon">Open</span><span class="archive__aisle">Aisle 04 · Dev classics</span></div>
-      </div>
-
+    <section class="archive" id="archive" tabindex="-1" data-section data-channel="04" data-channel-label="Archive" aria-labelledby="archive-title">
       <div class="archive__viewport" data-archive-viewport>
         <ol class="archive__track" data-archive-track>
           <li class="archive__intro">
             <p class="archive__kicker" data-scramble>CH.04 · VHS archive</p>
             <h2 class="archive__title" id="archive-title">
-              <span class="archive__title-num" aria-hidden="true">04</span>
-              <span data-split>The tape</span>
-              <em data-split>archive</em>
+              <span class="archive__title-line" data-split>The tape</span>
+              <em class="archive__title-line archive__title-em" data-split>archive</em>
             </h2>
             <p class="archive__lede">Every recording on this shelf is a project. Pull a tape to open its case file.</p>
-            <ul class="archive__rules" aria-label="Store rules">
-              <li>Free rental</li>
-              <li>No late fees</li>
-              <li>Please rewind</li>
-            </ul>
-            <p class="archive__hint" aria-hidden="true"><span class="archive__hint-desktop">Scroll to browse</span><span class="archive__hint-touch">Swipe to browse</span> ▶▶</p>
+            <p class="archive__hint" aria-hidden="true"><span class="archive__hint-scroll">Scroll to browse</span><span class="archive__hint-swipe">Swipe to browse</span> ▶▶</p>
           </li>
 
-          <!-- EDIT: projects. Each <li class="tape"> is one VHS tape.
-               The <template class="tape__dossier"> holds the extra case-file details.
-               Remove data-sample once a tape is real. -->
+          <!-- EDIT: projects. Each <li class="tape"> is one tape. The <template class="tape__dossier">
+               holds the extra case-file details. Remove data-sample once a tape is real. -->
 
-          <!-- TAPE 01 -->
           <li class="tape tape--01" data-tape data-sample>
             <article class="tape__case" aria-labelledby="tape-01-title">
               <div class="tape__cassette" aria-hidden="true">
@@ -595,33 +532,27 @@
                 <span class="cassette__reels"><i></i><i></i></span>
               </div>
               <div class="tape__sleeve">
-                <div class="tape__top"><span data-tape-no>Tape 01</span><span>New release</span><span>SP · T-120</span></div>
-                <div class="tape__art" aria-hidden="true"></div>
+                <div class="tape__top"><span data-tape-no>Tape 01</span><span>SP · T-120</span></div>
+                <span class="tape__num" aria-hidden="true">01</span>
                 <h3 class="tape__title" id="tape-01-title">Night <em>Market</em></h3>
                 <p class="tape__genre" data-tape-genre>Web app · Full-stack</p>
                 <figure class="tape__still">
-                  <img src="assets/projects/night-market-01.svg" width="640" height="400" alt="Screenshot placeholder: Night Market dashboard" loading="lazy" decoding="async">
+                  <img src="assets/projects/night-market-01.svg" width="640" height="400" alt="Screenshot placeholder: Night Market stall map" loading="lazy" decoding="async">
                   <span class="tape__osd" aria-hidden="true">▶ 00:01:24</span>
                 </figure>
                 <p class="tape__desc" data-tape-desc>A web app that maps the night-market stalls around campus, with menus, opening hours and a live "still open?" status from vendors.</p>
                 <ul class="tape__stack" aria-label="Technologies" data-tape-stack>
                   <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>MongoDB</li>
                 </ul>
-                <div class="tape__foot">
-                  <span class="tape__rating" aria-hidden="true"><b>D</b>Rated D<br>for developers</span>
-                  <img class="tape__barcode" src="assets/decor/barcode.svg" width="40" height="160" alt="">
-                  <span class="tape__year" aria-hidden="true">Rec. 2025</span>
-                </div>
                 <div class="tape__actions">
                   <button class="btn btn--sm btn--orange" type="button" data-casefile-open aria-haspopup="dialog" data-cursor="Play">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#play"></use></svg>Case file
+                    <svg aria-hidden="true"><use href="#i-play"></use></svg>Case file
                   </button>
                   <a class="btn btn--sm btn--ink" href="https://github.com/your-username/night-market" target="_blank" rel="noopener noreferrer" data-tape-repo data-cursor="Source">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+                    <svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </div>
               </div>
-              <div class="tape__shelf" aria-hidden="true"><span>New releases</span><span class="tape__price">Rp 0,— Free</span></div>
             </article>
             <template class="tape__dossier">
               <div data-field="shots">
@@ -640,7 +571,6 @@
             </template>
           </li>
 
-          <!-- TAPE 02 -->
           <li class="tape tape--02" data-tape data-sample>
             <article class="tape__case" aria-labelledby="tape-02-title">
               <div class="tape__cassette" aria-hidden="true">
@@ -648,8 +578,8 @@
                 <span class="cassette__reels"><i></i><i></i></span>
               </div>
               <div class="tape__sleeve">
-                <div class="tape__top"><span data-tape-no>Tape 02</span><span>Staff pick</span><span>SP · T-90</span></div>
-                <div class="tape__art" aria-hidden="true"></div>
+                <div class="tape__top"><span data-tape-no>Tape 02</span><span>SP · T-90</span></div>
+                <span class="tape__num" aria-hidden="true">02</span>
                 <h3 class="tape__title" id="tape-02-title">Static <em>Run</em></h3>
                 <p class="tape__genre" data-tape-genre>Game · 2D platformer</p>
                 <figure class="tape__still">
@@ -660,21 +590,15 @@
                 <ul class="tape__stack" aria-label="Technologies" data-tape-stack>
                   <li>Godot</li><li>GDScript</li><li>Aseprite</li>
                 </ul>
-                <div class="tape__foot">
-                  <span class="tape__rating" aria-hidden="true"><b>E</b>Rated E<br>for everyone</span>
-                  <img class="tape__barcode" src="assets/decor/barcode.svg" width="40" height="160" alt="">
-                  <span class="tape__year" aria-hidden="true">Rec. 2025</span>
-                </div>
                 <div class="tape__actions">
                   <button class="btn btn--sm btn--orange" type="button" data-casefile-open aria-haspopup="dialog" data-cursor="Play">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#play"></use></svg>Case file
+                    <svg aria-hidden="true"><use href="#i-play"></use></svg>Case file
                   </button>
                   <a class="btn btn--sm btn--ink" href="https://github.com/your-username/static-run" target="_blank" rel="noopener noreferrer" data-tape-repo data-cursor="Source">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+                    <svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </div>
               </div>
-              <div class="tape__shelf" aria-hidden="true"><span>Staff picks</span><span class="tape__price">Rp 0,— Free</span></div>
             </article>
             <template class="tape__dossier">
               <div data-field="shots">
@@ -683,7 +607,7 @@
               </div>
               <ul data-field="features">
                 <li>Channel-switch mechanic that swaps the level layout mid-jump.</li>
-                <li>Pixel art, chiptune sound effects and screen-shake that sells every hit.</li>
+                <li>Pixel art, chiptune sound effects and screen shake that sells every hit.</li>
                 <li>Speedrun timer with a local leaderboard.</li>
               </ul>
               <ul data-field="challenges">
@@ -693,7 +617,6 @@
             </template>
           </li>
 
-          <!-- TAPE 03 -->
           <li class="tape tape--03" data-tape data-sample>
             <article class="tape__case" aria-labelledby="tape-03-title">
               <div class="tape__cassette" aria-hidden="true">
@@ -701,8 +624,8 @@
                 <span class="cassette__reels"><i></i><i></i></span>
               </div>
               <div class="tape__sleeve">
-                <div class="tape__top"><span data-tape-no>Tape 03</span><span>Documentary</span><span>LP · T-160</span></div>
-                <div class="tape__art" aria-hidden="true"></div>
+                <div class="tape__top"><span data-tape-no>Tape 03</span><span>LP · T-160</span></div>
+                <span class="tape__num" aria-hidden="true">03</span>
                 <h3 class="tape__title" id="tape-03-title">Batik <em>Net</em></h3>
                 <p class="tape__genre" data-tape-genre>Machine learning · Computer vision</p>
                 <figure class="tape__still">
@@ -713,21 +636,15 @@
                 <ul class="tape__stack" aria-label="Technologies" data-tape-stack>
                   <li>Python</li><li>PyTorch</li><li>OpenCV</li><li>Jupyter</li>
                 </ul>
-                <div class="tape__foot">
-                  <span class="tape__rating" aria-hidden="true"><b>ML</b>Rated ML<br>mostly linear</span>
-                  <img class="tape__barcode" src="assets/decor/barcode.svg" width="40" height="160" alt="">
-                  <span class="tape__year" aria-hidden="true">Rec. 2024</span>
-                </div>
                 <div class="tape__actions">
                   <button class="btn btn--sm btn--orange" type="button" data-casefile-open aria-haspopup="dialog" data-cursor="Play">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#play"></use></svg>Case file
+                    <svg aria-hidden="true"><use href="#i-play"></use></svg>Case file
                   </button>
                   <a class="btn btn--sm btn--ink" href="https://github.com/your-username/batik-net" target="_blank" rel="noopener noreferrer" data-tape-repo data-cursor="Source">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+                    <svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </div>
               </div>
-              <div class="tape__shelf" aria-hidden="true"><span>Documentary</span><span class="tape__price">Rp 0,— Free</span></div>
             </article>
             <template class="tape__dossier">
               <div data-field="shots">
@@ -746,7 +663,6 @@
             </template>
           </li>
 
-          <!-- TAPE 04 -->
           <li class="tape tape--04" data-tape data-sample>
             <article class="tape__case" aria-labelledby="tape-04-title">
               <div class="tape__cassette" aria-hidden="true">
@@ -754,8 +670,8 @@
                 <span class="cassette__reels"><i></i><i></i></span>
               </div>
               <div class="tape__sleeve">
-                <div class="tape__top"><span data-tape-no>Tape 04</span><span>Drama</span><span>SP · T-60</span></div>
-                <div class="tape__art" aria-hidden="true"></div>
+                <div class="tape__top"><span data-tape-no>Tape 04</span><span>SP · T-60</span></div>
+                <span class="tape__num" aria-hidden="true">04</span>
                 <h3 class="tape__title" id="tape-04-title">Last <em>Train</em></h3>
                 <p class="tape__genre" data-tape-genre>Mobile app · Utility</p>
                 <figure class="tape__still">
@@ -766,21 +682,15 @@
                 <ul class="tape__stack" aria-label="Technologies" data-tape-stack>
                   <li>Flutter</li><li>Dart</li><li>Firebase</li>
                 </ul>
-                <div class="tape__foot">
-                  <span class="tape__rating" aria-hidden="true"><b>PG</b>Parental<br>guidance</span>
-                  <img class="tape__barcode" src="assets/decor/barcode.svg" width="40" height="160" alt="">
-                  <span class="tape__year" aria-hidden="true">Rec. 2024</span>
-                </div>
                 <div class="tape__actions">
                   <button class="btn btn--sm btn--orange" type="button" data-casefile-open aria-haspopup="dialog" data-cursor="Play">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#play"></use></svg>Case file
+                    <svg aria-hidden="true"><use href="#i-play"></use></svg>Case file
                   </button>
                   <a class="btn btn--sm btn--ink" href="https://github.com/your-username/last-train" target="_blank" rel="noopener noreferrer" data-tape-repo data-cursor="Source">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+                    <svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </div>
               </div>
-              <div class="tape__shelf" aria-hidden="true"><span>Drama</span><span class="tape__price">Rp 0,— Free</span></div>
             </article>
             <template class="tape__dossier">
               <div data-field="shots">
@@ -799,7 +709,6 @@
             </template>
           </li>
 
-          <!-- TAPE 05 -->
           <li class="tape tape--05" data-tape>
             <article class="tape__case" aria-labelledby="tape-05-title">
               <div class="tape__cassette" aria-hidden="true">
@@ -807,8 +716,8 @@
                 <span class="cassette__reels"><i></i><i></i></span>
               </div>
               <div class="tape__sleeve">
-                <div class="tape__top"><span data-tape-no>Tape 05</span><span>Director's cut</span><span>SP · T-120</span></div>
-                <div class="tape__art" aria-hidden="true"></div>
+                <div class="tape__top"><span data-tape-no>Tape 05</span><span>SP · T-120</span></div>
+                <span class="tape__num" aria-hidden="true">05</span>
                 <h3 class="tape__title" id="tape-05-title">Channel <em>06</em></h3>
                 <p class="tape__genre" data-tape-genre>Website · Creative development</p>
                 <figure class="tape__still">
@@ -819,21 +728,15 @@
                 <ul class="tape__stack" aria-label="Technologies" data-tape-stack>
                   <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GSAP</li><li>Lenis</li>
                 </ul>
-                <div class="tape__foot">
-                  <span class="tape__rating" aria-hidden="true"><b>FX</b>Effects can<br>be switched off</span>
-                  <img class="tape__barcode" src="assets/decor/barcode.svg" width="40" height="160" alt="">
-                  <span class="tape__year" aria-hidden="true">Rec. 2026</span>
-                </div>
                 <div class="tape__actions">
                   <button class="btn btn--sm btn--orange" type="button" data-casefile-open aria-haspopup="dialog" data-cursor="Play">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#play"></use></svg>Case file
+                    <svg aria-hidden="true"><use href="#i-play"></use></svg>Case file
                   </button>
-                  <a class="btn btn--sm btn--ink" href="https://github.com/your-username/portfolio" target="_blank" rel="noopener noreferrer" data-tape-repo data-cursor="Source">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+                  <a class="btn btn--sm btn--ink" href="https://github.com/ranmuu/Portfolio" target="_blank" rel="noopener noreferrer" data-tape-repo data-cursor="Source">
+                    <svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </div>
               </div>
-              <div class="tape__shelf" aria-hidden="true"><span>Director's cut</span><span class="tape__price">Rp 0,— Free</span></div>
             </article>
             <template class="tape__dossier">
               <div data-field="shots">
@@ -841,18 +744,17 @@
                 <img src="assets/projects/channel-06-02.svg" alt="Channel 06: test card placeholder">
               </div>
               <ul data-field="features">
-                <li>TV boot sequence and channel-switch transitions between sections.</li>
+                <li>TV boot sequence and channel-change transitions between sections.</li>
                 <li>Scroll-driven VHS archive with case-file overlays.</li>
                 <li>Works without animation: reduced-motion support and an FX switch.</li>
               </ul>
               <ul data-field="challenges">
-                <li>Keeping heavy visual effects smooth on phones.</li>
+                <li>Keeping the visual effects smooth on phones.</li>
                 <li>Making every animation optional instead of required.</li>
               </ul>
             </template>
           </li>
 
-          <!-- TAPE 06: blank tape (next project) -->
           <li class="tape tape--blank" data-tape>
             <article class="tape__case" aria-labelledby="tape-06-title">
               <div class="tape__cassette" aria-hidden="true">
@@ -860,21 +762,21 @@
                 <span class="cassette__reels"><i></i><i></i></span>
               </div>
               <div class="tape__sleeve">
-                <div class="tape__top"><span data-tape-no>Tape 06</span><span>Coming soon</span><span>Blank · T-120</span></div>
+                <div class="tape__top"><span data-tape-no>Tape 06</span><span>Blank · T-120</span></div>
+                <span class="tape__num" aria-hidden="true">06</span>
                 <h3 class="tape__title" id="tape-06-title">Untitled <em>recording</em></h3>
                 <p class="tape__genre" data-tape-genre>Recording in progress</p>
                 <div class="tape__blank" aria-hidden="true">
                   <span class="rec"><span class="rec__dot"></span>Rec</span>
-                  <span>Do not<br>tape over</span>
+                  <span>Do not tape over</span>
                 </div>
                 <p class="tape__desc" data-tape-desc>The next project is still being recorded. GitHub shows what's in progress right now.</p>
                 <div class="tape__actions">
                   <a class="btn btn--sm btn--ink" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" data-cursor="Source">
-                    <svg aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>See GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+                    <svg aria-hidden="true"><use href="#i-github"></use></svg>See GitHub<span class="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </div>
               </div>
-              <div class="tape__shelf" aria-hidden="true"><span>Reserved</span><span class="tape__price">Soon</span></div>
             </article>
           </li>
         </ol>
@@ -882,32 +784,23 @@
 
       <div class="vcr" data-vcr>
         <button class="vcr__btn" type="button" data-vcr-prev data-cursor="Rewind">
-          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#rewind"></use></svg><span>Rew<span class="visually-hidden">ind to previous tape</span></span>
+          <svg aria-hidden="true"><use href="#i-rewind"></use></svg><span class="vcr__btn-text" aria-hidden="true">Rew</span><span class="visually-hidden">Previous tape</span>
         </button>
-        <div class="vcr__display">
-          <span class="vcr__mode" aria-hidden="true"><span class="vcr__play">▶</span> Play</span>
-          <span class="vcr__tape" data-vcr-title aria-hidden="true">The tape archive</span>
-          <span class="visually-hidden" data-vcr-status role="status"></span>
-          <span class="vcr__counter" data-vcr-counter aria-hidden="true">0:00:00</span>
-          <span class="vcr__progress" aria-hidden="true"><span data-vcr-progress></span></span>
+        <div class="vcr__display" aria-hidden="true">
+          <span class="vcr__mode"><span class="vcr__play">▶</span> Play</span>
+          <span class="vcr__tape" data-vcr-title>The tape archive</span>
+          <span class="vcr__counter" data-vcr-counter>0:00:00</span>
+          <span class="vcr__progress"><span data-vcr-progress></span></span>
         </div>
+        <span class="visually-hidden" data-vcr-status role="status"></span>
         <button class="vcr__btn" type="button" data-vcr-next data-cursor="Fast fwd">
-          <span>FF<span class="visually-hidden"> to next tape</span></span><svg aria-hidden="true"><use href="assets/icons/sprite.svg#forward"></use></svg>
+          <span class="vcr__btn-text" aria-hidden="true">FF</span><span class="visually-hidden">Next tape</span><svg aria-hidden="true"><use href="#i-forward"></use></svg>
         </button>
       </div>
     </section>
 
     <!-- ===================== CH.05 SIGN-OFF ===================== -->
-    <section class="signoff" id="sign-off" data-section data-channel="05" data-channel-label="Sign-off" aria-labelledby="signoff-title">
-      <div class="signoff__breaks" aria-hidden="true">
-        <div class="ticker ticker--cream signoff__ticker-a" data-velocity-skew>
-          <div class="ticker__track">
-            <span class="ticker__group">Thanks for watching <b>●</b> Stay tuned <b>●</b> The line is still open <b>●</b> Final broadcast <b>●</b></span>
-            <span class="ticker__group">Thanks for watching <b>●</b> Stay tuned <b>●</b> The line is still open <b>●</b> Final broadcast <b>●</b></span>
-          </div>
-        </div>
-      </div>
-
+    <section class="signoff" id="sign-off" tabindex="-1" data-section data-channel="05" data-channel-label="Sign-off" aria-labelledby="signoff-title">
       <div class="container signoff__inner">
         <header class="section-head section-head--signoff">
           <span class="section-head__num" aria-hidden="true">05</span>
@@ -922,86 +815,74 @@
         <div class="signoff__body">
           <p class="signoff__msg">The broadcast is wrapping up, but the line is still open. Internships, collaborations, game jams or a strange idea you want to build: send a transmission and I'll pick it up.</p>
 
-          <!-- EDIT: your email (also update the Email TV below) -->
+          <!-- EDIT: your email (also update the Email channel below) -->
           <div class="email-plate">
             <span class="email-plate__label">Direct line</span>
             <a class="email-plate__link" href="mailto:hello@yourname.dev" data-email data-cursor="Write">hello@yourname.dev</a>
             <button class="btn btn--sm btn--ink" type="button" data-copy-email data-cursor="Copy">
-              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#copy"></use></svg>Copy
+              <svg aria-hidden="true"><use href="#i-copy"></use></svg>Copy
             </button>
           </div>
         </div>
 
         <!-- EDIT: social links -->
-        <ul class="tv-wall" aria-label="Contact channels">
+        <ul class="channels" aria-label="Contact channels">
           <li>
-            <a class="mini-tv mini-tv--cream" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
-              <span class="mini-tv__screen">
-                <svg class="mini-tv__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>
-                <span class="mini-tv__name">GitHub</span>
-                <span class="mini-tv__handle">@your-username</span>
-                <span class="mini-tv__static" aria-hidden="true"></span>
-              </span>
-              <span class="mini-tv__ch" aria-hidden="true">CH A</span>
+            <a class="channel" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
+              <span class="channel__ch" aria-hidden="true">CH A</span>
+              <svg class="channel__icon" aria-hidden="true"><use href="#i-github"></use></svg>
+              <span class="channel__name">GitHub</span>
+              <span class="channel__handle">@your-username</span>
+              <svg class="channel__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
-            <a class="mini-tv mini-tv--cyan" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
-              <span class="mini-tv__screen">
-                <svg class="mini-tv__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#linkedin"></use></svg>
-                <span class="mini-tv__name">LinkedIn</span>
-                <span class="mini-tv__handle">in/your-username</span>
-                <span class="mini-tv__static" aria-hidden="true"></span>
-              </span>
-              <span class="mini-tv__ch" aria-hidden="true">CH B</span>
+            <a class="channel" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
+              <span class="channel__ch" aria-hidden="true">CH B</span>
+              <svg class="channel__icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+              <span class="channel__name">LinkedIn</span>
+              <span class="channel__handle">in/your-username</span>
+              <svg class="channel__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
-            <a class="mini-tv mini-tv--orange" href="mailto:hello@yourname.dev" data-cursor="Write">
-              <span class="mini-tv__screen">
-                <svg class="mini-tv__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg>
-                <span class="mini-tv__name">Email</span>
-                <span class="mini-tv__handle">hello@yourname.dev</span>
-                <span class="mini-tv__static" aria-hidden="true"></span>
-              </span>
-              <span class="mini-tv__ch" aria-hidden="true">CH C</span>
+            <a class="channel" href="mailto:hello@yourname.dev" data-cursor="Write">
+              <span class="channel__ch" aria-hidden="true">CH C</span>
+              <svg class="channel__icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+              <span class="channel__name">Email</span>
+              <span class="channel__handle">hello@yourname.dev</span>
+              <svg class="channel__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </a>
           </li>
           <li>
-            <a class="mini-tv mini-tv--yellow" href="https://your-username.itch.io" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
-              <span class="mini-tv__screen">
-                <svg class="mini-tv__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#gamepad"></use></svg>
-                <span class="mini-tv__name">itch.io</span>
-                <span class="mini-tv__handle">your-username</span>
-                <span class="mini-tv__static" aria-hidden="true"></span>
-              </span>
-              <span class="mini-tv__ch" aria-hidden="true">CH D</span>
+            <a class="channel" href="https://your-username.itch.io" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
+              <span class="channel__ch" aria-hidden="true">CH D</span>
+              <svg class="channel__icon" aria-hidden="true"><use href="#i-gamepad"></use></svg>
+              <span class="channel__name">itch.io</span>
+              <span class="channel__handle">your-username</span>
+              <svg class="channel__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
-            <a class="mini-tv mini-tv--ink" href="https://www.instagram.com/your-username" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
-              <span class="mini-tv__screen">
-                <svg class="mini-tv__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"></use></svg>
-                <span class="mini-tv__name">Instagram</span>
-                <span class="mini-tv__handle">@your-username</span>
-                <span class="mini-tv__static" aria-hidden="true"></span>
-              </span>
-              <span class="mini-tv__ch" aria-hidden="true">CH E</span>
+            <a class="channel" href="https://www.instagram.com/your-username" target="_blank" rel="noopener noreferrer" data-cursor="Tune in">
+              <span class="channel__ch" aria-hidden="true">CH E</span>
+              <svg class="channel__icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
+              <span class="channel__name">Instagram</span>
+              <span class="channel__handle">@your-username</span>
+              <svg class="channel__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
-            <a class="mini-tv mini-tv--cream" href="assets/misc/resume.pdf" target="_blank" rel="noopener" data-cursor="Open">
-              <span class="mini-tv__screen">
-                <svg class="mini-tv__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#file"></use></svg>
-                <span class="mini-tv__name">Résumé</span>
-                <span class="mini-tv__handle">PDF · 1 page</span>
-                <span class="mini-tv__static" aria-hidden="true"></span>
-              </span>
-              <span class="mini-tv__ch" aria-hidden="true">CH F</span>
+            <a class="channel" href="assets/misc/resume.pdf" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="channel__ch" aria-hidden="true">CH F</span>
+              <svg class="channel__icon" aria-hidden="true"><use href="#i-file"></use></svg>
+              <span class="channel__name">Résumé</span>
+              <span class="channel__handle">PDF · 1 page</span>
+              <svg class="channel__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
               <span class="visually-hidden"> (PDF, opens in a new tab)</span>
             </a>
           </li>
@@ -1011,13 +892,13 @@
       <div class="shutdown" data-shutdown>
         <div class="shutdown__stage">
           <div class="shutdown__screen" data-shutdown-screen aria-hidden="true">
-            <div class="testcard">
+            <div class="testcard" data-testcard>
               <div class="testcard__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="testcard__strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="testcard__plate">
                 <span class="testcard__ch">CH.06</span>
                 <span class="testcard__msg">Please stand by</span>
-                <span class="testcard__time"><span data-clock>--:--:--</span> <span data-tz-label>WIB</span></span>
+                <span class="testcard__time"><span data-clock>--:--:--</span> WIB</span>
               </div>
             </div>
             <div class="crt__scanlines"></div>
@@ -1028,7 +909,7 @@
             <p class="shutdown__title">End of broadcast</p>
             <p class="shutdown__sub">Thanks for watching. CH.06 is signing off.</p>
             <button class="btn btn--play btn--compact" type="button" data-rewind data-cursor="Rewind">
-              <span class="btn__icon" aria-hidden="true"><svg><use href="assets/icons/sprite.svg#rewind"></use></svg></span>
+              <span class="btn__icon" aria-hidden="true"><svg><use href="#i-rewind"></use></svg></span>
               <span class="btn__text"><span class="btn__label">Rewind tape</span><span class="btn__sub">Back to the top</span></span>
             </button>
           </div>
@@ -1039,7 +920,7 @@
 
   <footer class="site-footer">
     <p>© <span data-year>2026</span> Your Name · Broadcasting from Indonesia</p>
-    <p>Built with HTML, CSS, vanilla JavaScript, GSAP &amp; Lenis.</p>
+    <p>Built with HTML, CSS, vanilla JavaScript, GSAP and Lenis.</p>
     <p class="site-footer__disclaimer">Fan-made design inspired by the art direction of Zenless Zone Zero. Not affiliated with or endorsed by HoYoverse.</p>
   </footer>
 
@@ -1051,15 +932,16 @@
         <span data-cf-tape>Tape 00</span>
         <span class="casefile__counter" data-cf-counter aria-hidden="true">00:00:00</span>
         <button class="casefile__eject" type="button" data-casefile-close data-cursor="Eject">
-          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#eject"></use></svg>Eject<span class="visually-hidden"> and close case file</span>
+          <svg aria-hidden="true"><use href="#i-eject"></use></svg>Eject<span class="visually-hidden"> and close the case file</span>
         </button>
       </header>
 
       <div class="casefile__body">
         <section class="casefile__monitor" aria-label="Screenshots">
-          <div class="casefile__screen crt">
+          <div class="casefile__screen crt" data-cf-screen>
             <img class="casefile__shot" data-cf-shot src="assets/projects/night-market-01.svg" alt="">
-            <div class="crt__static" data-cf-static></div>
+            <div class="crt__static"></div>
+            <div class="crt__flash"></div>
             <div class="crt__scanlines"></div>
             <div class="crt__vignette"></div>
             <div class="crt__glare"></div>
@@ -1090,7 +972,7 @@
 
           <div class="casefile__links">
             <a class="btn btn--orange" data-cf-repo href="#" target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#github"></use></svg>View repository<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg aria-hidden="true"><use href="#i-github"></use></svg>View repository<span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </div>
         </section>
@@ -1099,11 +981,5 @@
   </dialog>
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
-
-  <!-- Libraries (loaded from CDN; the site falls back to a static layout if they fail) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.3/dist/lenis.min.js"></script>
-  <script type="module" src="js/main.js"></script>
 </body>
 </html>

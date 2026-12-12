@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640">
+  <!-- Placeholder character bust. Replace with your own artwork (transparent PNG/WebP, 3:4). -->
+  <g stroke="#f1ebdd" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="240" cy="318" rx="140" ry="150" fill="#262626"/>
+    <path d="M30 640 C40 560 80 500 170 470 L310 470 C400 500 440 560 450 640 Z" fill="#151515"/>
+    <path d="M206 400 h68 v80 h-68 z" fill="#151515"/>
+    <ellipse cx="240" cy="300" rx="86" ry="100" fill="#151515"/>
+    <path d="M150 300 L156 222 L186 244 L198 190 L226 230 L246 172 L266 228 L294 190 L304 240 L334 220 L332 300 Q296 236 240 250 Q186 236 150 300 Z" fill="#151515"/>
+    <path d="M150 304 A92 104 0 0 1 332 304" fill="none" stroke-width="12"/>
+  </g>
+  <rect x="132" y="282" width="34" height="68" rx="13" fill="#f05a28" stroke="#151515" stroke-width="6"/>
+  <rect x="316" y="282" width="34" height="68" rx="13" fill="#f05a28" stroke="#151515" stroke-width="6"/>
+  <rect x="178" y="296" width="126" height="28" rx="14" fill="#64c9c4" stroke="#151515" stroke-width="5"/>
+  <rect x="192" y="302" width="40" height="6" rx="3" fill="#fff" opacity=".7"/>
+  <path d="M222 360 q18 10 36 0" fill="none" stroke="#f1ebdd" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#f1ebdd" stroke-width="5" stroke-linecap="round"><path d="M214 478 L208 540"/><path d="M266 478 L272 540"/></g>
+  <circle cx="208" cy="546" r="7" fill="#e9d83d" stroke="#151515" stroke-width="3"/>
+  <circle cx="272" cy="546" r="7" fill="#e9d83d" stroke="#151515" stroke-width="3"/>
+  <rect x="150" y="566" width="180" height="50" fill="#f1ebdd" stroke="#151515" stroke-width="5"/>
+  <text x="240" y="590" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', Impact, sans-serif" font-size="19" fill="#151515">YOUR ART HERE</text>
+  <text x="240" y="608" text-anchor="middle" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#151515">480 × 640 · PNG</text>
+</svg>

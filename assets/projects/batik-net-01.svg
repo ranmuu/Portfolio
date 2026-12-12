@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <!-- Placeholder. Replace with a real screenshot (16:10 works best) and update the src in index.html. -->
+  <rect width="640" height="400" fill="#f1ebdd"/>
+  <defs/>
+  <pattern id="p0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="9" fill="#f05a28"/><circle cx="24" cy="24" r="9" fill="#f05a28"/><circle cx="12.0" cy="12.0" r="3" fill="#151515"/></pattern>
+    <rect x="24" y="24" width="186" height="112" fill="#e4dcc8" stroke="#151515" stroke-width="3"/>
+    <rect x="24" y="24" width="186" height="112" fill="url(#p0)"/>
+    <rect x="24" y="144" width="60" height="10" fill="#151515"/>
+    <rect x="24" y="160" width="90" height="7" fill="#151515" opacity=".3"/>
+  <pattern id="p1" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="10" fill="#151515"/><circle cx="28" cy="28" r="10" fill="#151515"/><circle cx="14.0" cy="14.0" r="3" fill="#151515"/></pattern>
+    <rect x="226" y="24" width="186" height="112" fill="#e4dcc8" stroke="#151515" stroke-width="3"/>
+    <rect x="226" y="24" width="186" height="112" fill="url(#p1)"/>
+    <rect x="226" y="144" width="97" height="10" fill="#f05a28"/>
+    <rect x="226" y="160" width="90" height="7" fill="#151515" opacity=".3"/>
+  <pattern id="p2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="11" fill="#64c9c4"/><circle cx="32" cy="32" r="11" fill="#64c9c4"/><circle cx="16.0" cy="16.0" r="3" fill="#151515"/></pattern>
+    <rect x="428" y="24" width="186" height="112" fill="#e4dcc8" stroke="#151515" stroke-width="3"/>
+    <rect x="428" y="24" width="186" height="112" fill="url(#p2)"/>
+    <rect x="428" y="144" width="134" height="10" fill="#151515"/>
+    <rect x="428" y="160" width="90" height="7" fill="#151515" opacity=".3"/>
+  <pattern id="p3" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="12" fill="#c8431a"/><circle cx="36" cy="36" r="12" fill="#c8431a"/><circle cx="18.0" cy="18.0" r="3" fill="#151515"/></pattern>
+    <rect x="24" y="196" width="186" height="112" fill="#e4dcc8" stroke="#151515" stroke-width="3"/>
+    <rect x="24" y="196" width="186" height="112" fill="url(#p3)"/>
+    <rect x="24" y="316" width="171" height="10" fill="#f05a28"/>
+    <rect x="24" y="332" width="90" height="7" fill="#151515" opacity=".3"/>
+  <pattern id="p4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="13" fill="#151515"/><circle cx="40" cy="40" r="13" fill="#151515"/><circle cx="20.0" cy="20.0" r="3" fill="#151515"/></pattern>
+    <rect x="226" y="196" width="186" height="112" fill="#e4dcc8" stroke="#151515" stroke-width="3"/>
+    <rect x="226" y="196" width="186" height="112" fill="url(#p4)"/>
+    <rect x="226" y="316" width="88" height="10" fill="#151515"/>
+    <rect x="226" y="332" width="90" height="7" fill="#151515" opacity=".3"/>
+  <pattern id="p5" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="14" fill="#f05a28"/><circle cx="44" cy="44" r="14" fill="#f05a28"/><circle cx="22.0" cy="22.0" r="3" fill="#151515"/></pattern>
+    <rect x="428" y="196" width="186" height="112" fill="#e4dcc8" stroke="#151515" stroke-width="3"/>
+    <rect x="428" y="196" width="186" height="112" fill="url(#p5)"/>
+    <rect x="428" y="316" width="125" height="10" fill="#f05a28"/>
+    <rect x="428" y="332" width="90" height="7" fill="#151515" opacity=".3"/>
+  <rect x="14" y="360" width="314" height="26" fill="#151515"/>
+  <text x="25" y="378" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#f1ebdd">SCREENSHOT PLACEHOLDER / BATIK-NET-01</text>
+</svg>

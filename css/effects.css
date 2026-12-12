@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Effects: CRT screen layers, boot sequence, channel flash, split text.
+   CRT effects stay inside screens; the page itself stays clean.
+   ========================================================================== */
+
+/* ---- CRT screen layers (TV, inspector, case file, test card) ----------- */
+.crt {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 45%, #15302c 0%, var(--screen) 62%, #050808 100%);
+}
+
+.crt__content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.crt__static {
+  position: absolute;
+  inset: -20%;
+  z-index: 3;
+  background: url("../assets/textures/static.svg") 0 0 / 160px 160px repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  animation: noise-shift 0.45s steps(4, end) infinite;
+}
+
+/* extra static layer the hero fades in while scrolling away (losing the signal) */
+.crt__static--signal {
+  opacity: 0;
+}
+
+.crt__flash {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.crt__scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--scanlines);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: crt-flicker 6s steps(1, end) infinite;
+}
+
+.crt__rollbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 24%;
+  background: linear-gradient(to bottom, transparent, rgb(216 255 246 / 0.06) 55%, transparent);
+  pointer-events: none;
+  animation: rollbar 8s linear infinite;
+}
+
+.crt__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, transparent 54%, rgb(0 0 0 / 0.5) 100%);
+  box-shadow: inset 0 0 46px 8px rgb(0 0 0 / 0.75);
+  pointer-events: none;
+}
+
+.crt__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  background: linear-gradient(122deg, rgb(255 255 255 / 0.15) 0%, rgb(255 255 255 / 0.04) 24%, transparent 40%);
+  pointer-events: none;
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  31% {
+    opacity: 0.66;
+  }
+  32% {
+    opacity: 0.5;
+  }
+  73% {
+    opacity: 0.7;
+  }
+  74% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes rollbar {
+  from {
+    transform: translateY(-110%);
+  }
+  to {
+    transform: translateY(520%);
+  }
+}
+
+@keyframes noise-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-8%, 5%);
+  }
+  50% {
+    transform: translate(6%, -9%);
+  }
+  75% {
+    transform: translate(-4%, 9%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Channel switch inside a screen: short static burst + white pop */
+.crt.is-switching .crt__static {
+  animation: noise-shift 0.3s steps(3, end) infinite, static-burst 0.42s steps(4, end) 1;
+}
+
+.crt.is-switching .crt__flash {
+  animation: flash-pop 0.28s ease-out 1;
+}
+
+@keyframes static-burst {
+  0%,
+  55% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.08;
+  }
+}
+
+@keyframes flash-pop {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---- Boot sequence ------------------------------------------------------ */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-boot);
+  display: none;
+  background: #000;
+  color: var(--phosphor);
+}
+
+.is-booting .boot {
+  display: block;
+}
+
+.is-booting body {
+  overflow: hidden;
+}
+
+.boot__static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+
+.boot__standby {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: rgb(241 235 221 / 0.55);
+}
+
+.boot__led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b1f;
+  box-shadow: 0 0 12px #ff3b1f;
+}
+
+.boot__osd {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(20px, 5vw, 56px);
+  opacity: 0;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgb(100 201 196 / 0.8);
+}
+
+.boot__osd-ch {
+  justify-self: end;
+  padding: 4px 14px 0;
+  background: rgb(0 0 0 / 0.6);
+  font-family: var(--font-graphic);
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  line-height: 1;
+}
+
+.boot__osd-msg {
+  align-self: end;
+  justify-self: start;
+  padding: 6px 12px;
+  background: rgb(0 0 0 / 0.65);
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+}
+
+.boot__skip {
+  position: absolute;
+  right: clamp(16px, 4vw, 40px);
+  bottom: clamp(16px, 4vw, 40px);
+  z-index: 2;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  transition: transform var(--dur-1);
+}
+
+.boot__skip:hover {
+  transform: translateY(-2px);
+}
+
+/* ---- Channel flash (OSD + short static burst between sections) -------- */
+.channel-flash {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-flash);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.channel-flash.is-on {
+  visibility: visible;
+}
+
+.channel-flash__static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+
+.channel-flash__osd {
+  position: absolute;
+  top: calc(var(--header-h) + 20px);
+  right: var(--gutter);
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  opacity: 0;
+  color: var(--phosphor);
+  text-shadow: 0 0 12px rgb(100 201 196 / 0.9);
+}
+
+.channel-flash__num {
+  padding: 6px 16px 0;
+  background: rgb(0 0 0 / 0.78);
+  font-family: var(--font-graphic);
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.channel-flash__label {
+  padding: 5px 12px;
+  background: rgb(0 0 0 / 0.78);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+/* Rewind: VHS tracking lines over the whole screen */
+.channel-flash.is-rewind::before {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 70px, rgb(255 255 255 / 0.2) 70px 74px, transparent 74px 150px);
+  animation: rewind-lines 0.22s linear infinite;
+}
+
+@keyframes rewind-lines {
+  to {
+    transform: translateY(-150px);
+  }
+}
+
+/* ---- Split text (built by CH06.split in js/core.js) ------------------- */
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.1em 0.04em;
+  margin: -0.06em -0.1em -0.04em;
+}
+
+.split-char {
+  display: inline-block;
+}
+
+/* ---- Chromatic aberration ---------------------------------------------- */
+/* A faint red/blue fringe, like a lens or a CRT slightly out of convergence.
+   Display type and on-screen text use text-shadow (cheap, scales with the type).
+   Screenshots use the #fx-ca SVG filter in index.html, which shifts the red and
+   blue channels by about a pixel. Turned off together with the FX switch. */
+:root:not(.is-reduced) :is(
+  .hero__title,
+  .section-head__title,
+  .archive__title,
+  .signoff__title,
+  .shutdown__title,
+  .tuner__title,
+  .case__title,
+  .tape__title,
+  .casefile__title
+) {
+  text-shadow: var(--ca-text);
+}
+
+/* screen text: keep each element's existing glow, add the fringe in front of it */
+:root:not(.is-reduced) .osd,
+:root:not(.is-reduced) .vcr__display {
+  text-shadow: var(--ca-screen), 0 0 6px rgb(100 201 196 / 0.7);
+}
+
+:root:not(.is-reduced) .program__intro {
+  text-shadow: var(--ca-screen), 0 0 8px rgb(100 201 196 / 0.55);
+}
+
+:root:not(.is-reduced) :is(.program__nosignal, .program__plate, .testcard__plate) {
+  text-shadow: var(--ca-screen);
+}
+
+:root:not(.is-reduced) :is(.tape__osd, .casefile__osd) {
+  text-shadow: var(--ca-screen), 0 0 6px rgb(100 201 196 / 0.9), 1px 1px 0 #000;
+}
+
+:root:not(.is-reduced) .boot__osd {
+  text-shadow: var(--ca-screen), 0 0 10px rgb(100 201 196 / 0.8);
+}
+
+:root:not(.is-reduced) .channel-flash__osd {
+  text-shadow: var(--ca-screen), 0 0 12px rgb(100 201 196 / 0.9);
+}
+
+:root:not(.is-reduced) :is(.tape__still img, .casefile__shot) {
+  filter: url("#fx-ca");
+}

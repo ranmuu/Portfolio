@@ -1,0 +1,619 @@
+/* ==========================================================================
+   CH.01 — Hero: retro TV broadcast (ink set, one orange band, one sticker)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--ink);
+  color: var(--cream);
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* One diagonal band behind the TV */
+.hero__band {
+  position: absolute;
+  z-index: 0;
+  left: 30%;
+  right: -20%;
+  top: 56%;
+  height: clamp(90px, 12vw, 180px);
+  background: var(--orange);
+  rotate: -12deg;
+  pointer-events: none;
+}
+
+/* ---- Layout -------------------------------------------------------------- */
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 0 2vw;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 2.5vh) var(--gutter) 2vh;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 4;
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: rgb(241 235 221 / 0.8);
+}
+
+.hero__title {
+  --name-size: min(17vw, 27svh);
+  margin-top: 2.4vh;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(var(--name-size) * var(--name-fit, 1));
+  line-height: 0.8;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__title:focus {
+  outline: none;
+}
+
+.hero__line {
+  display: block;
+  width: max-content;
+}
+
+.hero__line--1 {
+  color: var(--cream);
+}
+
+.hero__line--2 {
+  position: relative;
+  z-index: 5;
+  margin-left: 0.42em;
+  color: var(--orange);
+  font-style: italic;
+}
+
+.hero__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 3.4vh;
+  color: var(--cream);
+}
+
+.hero__roles .tag:last-child {
+  color: var(--cyan);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 3.8vh;
+}
+
+/* ---- TV stage ------------------------------------------------------------ */
+.hero__stage {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 9vh 0 3vh;
+}
+
+.tv {
+  --tv-plastic: #ece3cf;
+  position: relative;
+  width: min(100%, 740px);
+  margin-inline: auto;
+}
+
+.tv__antenna {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 16px);
+  width: 40%;
+  transform: translateX(-46%) rotate(-1.5deg);
+  overflow: visible;
+}
+
+.tv__antenna g path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.tv__antenna-outline path {
+  stroke: var(--ink);
+  stroke-width: 10;
+}
+
+.tv__antenna-rods path {
+  stroke: #cfc8b8;
+  stroke-width: 4;
+}
+
+.tv__antenna circle {
+  fill: var(--orange);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.tv__antenna .tv__antenna-base {
+  fill: var(--cream-3);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.tv__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19%;
+  gap: 4%;
+  padding: 4.2%;
+  background: linear-gradient(180deg, #f7f0df 0%, var(--tv-plastic) 38%, #dcd0b4 100%);
+  border: var(--stroke-thick) solid var(--ink);
+  border-radius: 36px 36px 28px 28px;
+  box-shadow:
+    inset 0 4px 0 rgb(255 255 255 / 0.75),
+    inset 0 -7px 0 rgb(0 0 0 / 0.08),
+    12px 12px 0 0 #b3a685,
+    12px 12px 0 var(--stroke-thick) var(--ink),
+    30px 44px 70px rgb(0 0 0 / 0.5);
+  rotate: -1.5deg;
+}
+
+.tv__bezel {
+  position: relative;
+  padding: 5.5%;
+  background: linear-gradient(160deg, #2e2e2e 0%, #141414 70%);
+  border: var(--stroke-thick) solid var(--ink);
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 3px #3b3b3b, inset 0 10px 24px rgb(0 0 0 / 0.65);
+}
+
+.tv__screen {
+  aspect-ratio: 4 / 3;
+  border-radius: 7% / 9.5%;
+  border: 3px solid #000;
+  box-shadow: 0 0 0 2px #474747, 0 0 30px rgb(100 201 196 / 0.16);
+}
+
+.tv__screen .crt__vignette,
+.tv__screen .crt__glare,
+.tv__screen .crt__content {
+  border-radius: inherit;
+}
+
+/* ---- TV programs --------------------------------------------------------- */
+.program {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 6.5% 7.5%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.program.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.osd--top,
+.osd--bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.osd--top {
+  font-size: clamp(11px, 1vw, 14px);
+}
+
+.osd--bottom {
+  align-items: flex-end;
+  font-size: clamp(9px, 0.85vw, 12px);
+}
+
+.osd__ch {
+  font-family: var(--font-graphic);
+  font-size: clamp(16px, 2.1vw, 30px);
+  letter-spacing: 0.02em;
+}
+
+.osd__stack {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.program__body {
+  align-self: center;
+}
+
+.program__hello {
+  margin-bottom: 0.4em;
+  font-family: var(--font-graphic);
+  font-size: clamp(20px, 3vw, 42px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 2px 0 rgb(240 90 40 / 0.8), -2px 0 rgb(100 201 196 / 0.8);
+}
+
+.program__intro {
+  max-width: 36ch;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1.08vw, 15px);
+  line-height: 1.55;
+  color: var(--phosphor);
+  text-shadow: 0 0 8px rgb(100 201 196 / 0.55);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 3px;
+  background: var(--phosphor);
+  vertical-align: -0.17em;
+  animation: blink 1s steps(1, end) infinite;
+}
+
+/* color bars */
+.program--bars {
+  grid-template-rows: 1fr 16%;
+  padding: 0;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.bars i:nth-child(1) { background: var(--cream); }
+.bars i:nth-child(2) { background: var(--yellow); }
+.bars i:nth-child(3) { background: var(--cyan); }
+.bars i:nth-child(4) { background: #8fc97c; }
+.bars i:nth-child(5) { background: #d66a9c; }
+.bars i:nth-child(6) { background: var(--orange); }
+.bars i:nth-child(7) { background: #3e5fb6; }
+
+.bars--low {
+  grid-template-columns: 2fr 1fr 2fr 1fr;
+}
+
+.bars--low i:nth-child(1) { background: #3e5fb6; }
+.bars--low i:nth-child(2) { background: var(--ink); }
+.bars--low i:nth-child(3) { background: var(--cream); }
+.bars--low i:nth-child(4) { background: var(--ink-3); }
+
+.program__plate {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  padding: 0.45em 0.9em 0.35em;
+  background: var(--ink);
+  color: var(--cream);
+  border: 3px solid var(--cream);
+  font-family: var(--font-graphic);
+  font-size: clamp(12px, 1.5vw, 22px);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+/* no-signal blue screen */
+.program--nosignal {
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+  background: #1f3aa6;
+}
+
+.program__mascot {
+  width: 30%;
+  align-self: end;
+}
+
+.program__nosignal {
+  font-family: var(--font-graphic);
+  font-size: clamp(16px, 2.2vw, 32px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.program__hint {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.85vw, 12px);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: rgb(241 235 221 / 0.75);
+}
+
+/* ---- TV side panel ----------------------------------------------------- */
+.tv__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5%;
+  padding: 12% 8% 10%;
+  background: linear-gradient(180deg, #e7ddc6 0%, #d4c8ac 100%);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 18px;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.6);
+}
+
+.tv__brand {
+  padding: 4px 8px 3px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 4px;
+  font-family: var(--font-graphic);
+  font-size: clamp(8px, 0.9vw, 13px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: skewX(-8deg);
+}
+
+.tv__knob {
+  --knob-turn: 0deg;
+  position: relative;
+  width: 76%;
+  aspect-ratio: 1;
+  margin-top: 6%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #262626 0 7deg, #3c3c3c 7deg 14deg);
+  border: var(--stroke) solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  transition: box-shadow var(--dur-1), translate var(--dur-1);
+}
+
+button.tv__knob:hover {
+  box-shadow: 0 5px 0 var(--ink), 0 0 0 4px var(--orange);
+}
+
+button.tv__knob:active {
+  translate: 0 3px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.tv__knob-cap {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5e5e5e, #1c1c1c 72%);
+  border: 2px solid #000;
+  transform: rotate(var(--knob-turn));
+  transition: transform 0.5s var(--ease-back);
+}
+
+.tv__knob-cap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: 14%;
+  height: 40%;
+  margin-left: -7%;
+  border-radius: 2px;
+  background: var(--orange);
+}
+
+.tv__knob--small {
+  width: 52%;
+  margin-top: 0;
+}
+
+.tv__label {
+  margin-top: -2%;
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.65vw, 10px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(21 21 21 / 0.7);
+}
+
+.tv__grille {
+  flex: 1;
+  width: 100%;
+  min-height: 30px;
+  margin-top: 4%;
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 3px, transparent 3px 8px);
+  border-radius: 6px;
+  opacity: 0.85;
+}
+
+.tv__power {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.65vw, 10px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(21 21 21 / 0.75);
+}
+
+.tv__led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--orange), 0 0 0 2px var(--ink);
+}
+
+.tv__feet {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15% 0 13%;
+  margin-top: 2px;
+}
+
+.tv__feet span {
+  width: 11%;
+  height: 22px;
+  background: var(--ink);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+
+.tv__shadow {
+  position: absolute;
+  z-index: -1;
+  left: 4%;
+  right: -4%;
+  bottom: -28px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.6), transparent 70%);
+}
+
+/* ---- The sticker ------------------------------------------------------ */
+.hero__sticker {
+  position: absolute;
+  z-index: 6;
+  top: 6%;
+  left: -2%;
+  width: clamp(80px, 8.5vw, 132px);
+  height: auto;
+  pointer-events: none;
+  animation: spin 24s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---- Broadcast metadata + ticker -------------------------------------- */
+.hero__meta {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 14px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: rgb(241 235 221 / 0.7);
+}
+
+.hero__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__ticker {
+  z-index: 3;
+}
+
+/* ---- Responsive -------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    padding-top: calc(var(--header-h) + 24px);
+  }
+
+  .hero__title {
+    --name-size: 29vw;
+  }
+
+  .hero__line--2 {
+    margin-left: 0.3em;
+  }
+
+  .hero__roles {
+    margin-top: 22px;
+  }
+
+  .hero__actions {
+    margin-top: 24px;
+  }
+
+  .hero__stage {
+    padding: 64px 0 34px;
+  }
+
+  .tv {
+    width: min(100% - 18px, 540px);
+    margin-left: 0;
+  }
+
+  .hero__band {
+    left: -20%;
+    top: 68%;
+  }
+}
+
+@media (max-width: 520px) {
+  .tv__body {
+    border-radius: 26px 26px 22px 22px;
+    padding: 4.6%;
+    grid-template-columns: minmax(0, 1fr) 17%;
+  }
+
+  .tv__bezel {
+    border-radius: 18px;
+  }
+
+  .tv__label,
+  .tv__power {
+    display: none;
+  }
+
+  .tv__knob {
+    width: 86%;
+  }
+
+  .tv__knob--small {
+    width: 60%;
+  }
+
+  .btn--play .btn__label {
+    font-size: 23px;
+  }
+
+  .hero__meta > span:nth-child(2) {
+    display: none;
+  }
+}

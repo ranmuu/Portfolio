@@ -337,3 +337,52 @@
 .split-char {
   display: inline-block;
 }
+
+/* ---- Chromatic aberration ---------------------------------------------- */
+/* A faint red/blue fringe, like a lens or a CRT slightly out of convergence.
+   Display type and on-screen text use text-shadow (cheap, scales with the type).
+   Screenshots use the #fx-ca SVG filter in index.html, which shifts the red and
+   blue channels by about a pixel. Turned off together with the FX switch. */
+:root:not(.is-reduced) :is(
+  .hero__title,
+  .section-head__title,
+  .archive__title,
+  .signoff__title,
+  .shutdown__title,
+  .tuner__title,
+  .case__title,
+  .tape__title,
+  .casefile__title
+) {
+  text-shadow: var(--ca-text);
+}
+
+/* screen text: keep each element's existing glow, add the fringe in front of it */
+:root:not(.is-reduced) .osd,
+:root:not(.is-reduced) .vcr__display {
+  text-shadow: var(--ca-screen), 0 0 6px rgb(100 201 196 / 0.7);
+}
+
+:root:not(.is-reduced) .program__intro {
+  text-shadow: var(--ca-screen), 0 0 8px rgb(100 201 196 / 0.55);
+}
+
+:root:not(.is-reduced) :is(.program__nosignal, .program__plate, .testcard__plate) {
+  text-shadow: var(--ca-screen);
+}
+
+:root:not(.is-reduced) :is(.tape__osd, .casefile__osd) {
+  text-shadow: var(--ca-screen), 0 0 6px rgb(100 201 196 / 0.9), 1px 1px 0 #000;
+}
+
+:root:not(.is-reduced) .boot__osd {
+  text-shadow: var(--ca-screen), 0 0 10px rgb(100 201 196 / 0.8);
+}
+
+:root:not(.is-reduced) .channel-flash__osd {
+  text-shadow: var(--ca-screen), 0 0 12px rgb(100 201 196 / 0.9);
+}
+
+:root:not(.is-reduced) :is(.tape__still img, .casefile__shot) {
+  filter: url("#fx-ca");
+}

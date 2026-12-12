@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <!-- Placeholder. Replace with a real screenshot (16:10 works best) and update the src in index.html. -->
+  <rect width="640" height="400" fill="#64c9c4"/>
+  <rect x="0" y="60" width="640" height="3" fill="#f1ebdd" opacity=".28"/><rect x="0" y="64" width="640" height="1" fill="#f1ebdd" opacity=".28"/><rect x="0" y="228" width="640" height="2" fill="#f1ebdd" opacity=".28"/><rect x="0" y="300" width="640" height="4" fill="#f1ebdd" opacity=".28"/>
+  <rect x="0" y="330" width="230" height="22" fill="#151515"/><rect x="0" y="330" width="230" height="6" fill="#f1ebdd" opacity=".35"/><rect x="280" y="270" width="150" height="22" fill="#151515"/><rect x="280" y="270" width="150" height="6" fill="#f1ebdd" opacity=".35"/><rect x="470" y="210" width="170" height="22" fill="#151515"/><rect x="470" y="210" width="170" height="6" fill="#f1ebdd" opacity=".35"/><rect x="120" y="190" width="110" height="22" fill="#151515"/><rect x="120" y="190" width="110" height="6" fill="#f1ebdd" opacity=".35"/><rect x="360" y="130" width="90" height="22" fill="#151515"/><rect x="360" y="130" width="90" height="6" fill="#f1ebdd" opacity=".35"/>
+  <path d="M236 330l12-22 12 22z" fill="#151515"/><path d="M260 330l12-22 12 22z" fill="#151515"/>
+  <circle cx="160" cy="160" r="9" fill="#e9d83d" stroke="#151515" stroke-width="3"/><circle cx="190" cy="160" r="9" fill="#e9d83d" stroke="#151515" stroke-width="3"/><circle cx="320" cy="240" r="9" fill="#e9d83d" stroke="#151515" stroke-width="3"/><circle cx="350" cy="240" r="9" fill="#e9d83d" stroke="#151515" stroke-width="3"/><circle cx="510" cy="180" r="9" fill="#e9d83d" stroke="#151515" stroke-width="3"/><circle cx="540" cy="180" r="9" fill="#e9d83d" stroke="#151515" stroke-width="3"/><circle cx="395" cy="100" r="9" fill="#e9d83d" stroke="#151515" stroke-width="3"/>
+  <rect x="70" y="290" width="26" height="40" fill="#f05a28" stroke="#151515" stroke-width="4"/>
+  <rect x="80" y="300" width="10" height="8" fill="#151515"/>
+  <text x="18" y="34" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#151515">SCORE 000420</text>
+  <rect x="548" y="14" width="76" height="30" fill="#151515"/>
+  <text x="560" y="36" font-family="'Archivo Black', 'Arial Black', Impact, sans-serif" font-size="18" fill="#64c9c4">CH 2</text>
+  <rect x="14" y="360" width="322" height="26" fill="#151515"/>
+  <text x="25" y="378" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#f1ebdd">SCREENSHOT PLACEHOLDER / STATIC-RUN-01</text>
+</svg>

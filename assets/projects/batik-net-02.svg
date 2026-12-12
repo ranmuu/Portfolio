@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <!-- Placeholder. Replace with a real screenshot (16:10 works best) and update the src in index.html. -->
+  <rect width="640" height="400" fill="#151515"/>
+  <line x1="70" y1="80" x2="590" y2="80" stroke="#f1ebdd" stroke-opacity=".12" stroke-dasharray="4 6"/><line x1="70" y1="130" x2="590" y2="130" stroke="#f1ebdd" stroke-opacity=".12" stroke-dasharray="4 6"/><line x1="70" y1="180" x2="590" y2="180" stroke="#f1ebdd" stroke-opacity=".12" stroke-dasharray="4 6"/><line x1="70" y1="230" x2="590" y2="230" stroke="#f1ebdd" stroke-opacity=".12" stroke-dasharray="4 6"/><line x1="70" y1="280" x2="590" y2="280" stroke="#f1ebdd" stroke-opacity=".12" stroke-dasharray="4 6"/>
+  <path d="M70 60V330H600" fill="none" stroke="#f1ebdd" stroke-width="3"/>
+  <polyline points="70,300 104,269 138,244 172,207 206,192 240,180 274,153 308,147 342,143 376,122 410,121 444,121 478,104 512,106 546,109 580,94" fill="none" stroke="#64c9c4" stroke-width="5" stroke-linejoin="round"/>
+  <polyline points="70,320 104,291 138,254 172,236 206,208 240,198 274,177 308,173 342,156 376,155 410,142 444,143 478,132 512,135 546,125 580,129" fill="none" stroke="#f05a28" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="430" y="40" width="14" height="14" fill="#64c9c4"/><text x="452" y="52" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1ebdd">LOSS</text>
+  <rect x="510" y="40" width="14" height="14" fill="#f05a28"/><text x="532" y="52" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1ebdd">ACC</text>
+  <rect x="14" y="360" width="314" height="26" fill="#f1ebdd"/>
+  <text x="25" y="378" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#151515">SCREENSHOT PLACEHOLDER / BATIK-NET-02</text>
+</svg>

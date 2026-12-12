@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <!-- Placeholder. Replace with a real screenshot (16:10 works best) and update the src in index.html. -->
+  <rect width="640" height="400" fill="#151515"/>
+  <path d="M0 250L640 110V200L0 340z" fill="#f05a28" stroke="#151515" stroke-width="4"/>
+  <text x="34" y="128" font-family="'Barlow Condensed', 'Arial Narrow', Impact, sans-serif" font-weight="900" font-size="92" fill="#f1ebdd">YOUR</text>
+  <text x="58" y="214" font-family="'Barlow Condensed', 'Arial Narrow', Impact, sans-serif" font-weight="900" font-style="italic" font-size="92" fill="#f05a28">NAME</text>
+  <rect x="356" y="78" width="248" height="200" rx="26" fill="#f1ebdd" stroke="#151515" stroke-width="5"/>
+  <rect x="374" y="96" width="168" height="164" rx="16" fill="#0c1413" stroke="#151515" stroke-width="4"/>
+  <circle cx="574" cy="132" r="14" fill="#151515"/><circle cx="574" cy="176" r="9" fill="#151515"/>
+  <rect x="392" y="120" width="90" height="10" fill="#64c9c4"/><rect x="392" y="140" width="120" height="7" fill="#64c9c4" opacity=".6"/><rect x="392" y="154" width="104" height="7" fill="#64c9c4" opacity=".6"/>
+  <rect x="0" y="352" width="640" height="48" fill="#f05a28"/>
+  <rect x="14" y="360" width="322" height="26" fill="#151515"/>
+  <text x="25" y="378" font-family="'Space Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#f1ebdd">SCREENSHOT PLACEHOLDER / CHANNEL-06-01</text>
+</svg>

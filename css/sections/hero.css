@@ -45,6 +45,7 @@
 .hero__copy {
   position: relative;
   z-index: 4;
+  min-width: 0;
 }
 
 .hero__kicker {

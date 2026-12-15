@@ -1,0 +1,372 @@
+/* ==========================================================================
+   CH.02 — Profile: broadcast dossier (flat cream set)
+   ========================================================================== */
+
+.profile {
+  position: relative;
+  z-index: 2;
+  padding-bottom: var(--section-pad);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.profile .section-head__num {
+  color: var(--ink);
+}
+
+.profile .section-head__title em {
+  color: var(--orange-2);
+}
+
+/* ---- Grid ------------------------------------------------------------------ */
+.profile__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+/* ---- ID card ---------------------------------------------------------------- */
+.idcard {
+  position: relative;
+  margin: 0;
+}
+
+.idcard__frame {
+  --cut: 40px;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--orange);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  overflow: hidden;
+}
+
+.idcard__frame > * {
+  position: absolute;
+  z-index: 1;
+}
+
+.idcard__label {
+  top: 18px;
+  left: 18px;
+  padding: 5px 10px 4px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+}
+
+.idcard__ch {
+  top: 44px;
+  right: 26px;
+  font-family: var(--font-graphic);
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.idcard__art {
+  left: 50%;
+  bottom: 50px;
+  width: auto;
+  max-width: 96%;
+  height: calc(100% - 84px);
+  object-fit: contain;
+  object-position: 50% 100%;
+  translate: -50% 0;
+  transition: filter 180ms ease;
+}
+
+.idcard__strip {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 12px 52px;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.idcard__name {
+  font-family: var(--font-graphic);
+  font-size: clamp(1rem, 1.9vw, 1.55rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.idcard__role {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--orange);
+  white-space: nowrap;
+}
+
+.idcard__stamp {
+  position: absolute;
+  z-index: 3;
+  right: -28px;
+  bottom: 64px;
+  width: clamp(104px, 10vw, 140px);
+  height: auto;
+  rotate: -14deg;
+}
+
+/* ---- Dossier ---------------------------------------------------------------- */
+.dossier {
+  padding-top: 6px;
+}
+
+.dossier__label {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--orange-2);
+}
+
+.dossier__rows {
+  display: grid;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  border-top: var(--stroke) solid var(--ink);
+}
+
+.dossier__row {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 70px 12px 0;
+  border-bottom: 1px solid rgb(21 21 21 / 0.2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dossier__row dt {
+  color: rgb(21 21 21 / 0.6);
+}
+
+.dossier__row dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.dossier__bio {
+  display: grid;
+  gap: 14px;
+  max-width: 60ch;
+}
+
+.dossier__lead {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.dossier__lead strong {
+  font-weight: 900;
+  color: var(--orange-2);
+}
+
+/* ---- FM tuner (interests) -------------------------------------------------- */
+.tuner {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding: clamp(20px, 3vw, 34px);
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 20px;
+}
+
+.tuner__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin-bottom: 18px;
+}
+
+.tuner__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.1rem, 4.2vw, 3.75rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.tuner__sub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.tuner__band {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--track-mono);
+  color: var(--cyan);
+}
+
+.tuner__scale {
+  --needle: 0.105;
+  position: relative;
+  height: 84px;
+  border-radius: 10px;
+  background: #0b1514;
+  box-shadow: inset 0 0 0 1px rgb(100 201 196 / 0.25), inset 0 0 30px rgb(100 201 196 / 0.15);
+  overflow: hidden;
+}
+
+.tuner__ticks {
+  position: absolute;
+  inset: 14px 20px auto;
+  height: 30px;
+  border-right: 2px solid rgb(216 255 246 / 0.7);
+  background:
+    linear-gradient(90deg, rgb(216 255 246 / 0.7) 0 2px, transparent 2px) 0 0 / 10% 100% repeat-x,
+    linear-gradient(90deg, rgb(216 255 246 / 0.35) 0 1px, transparent 1px) 0 0 / 2% 55% repeat-x;
+}
+
+.tuner__numbers {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--phosphor);
+}
+
+.tuner__needle {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: calc(20px + var(--needle) * (100% - 40px));
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--orange);
+  box-shadow: 0 0 10px var(--orange);
+}
+
+.tuner__stations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.station {
+  padding: 16px 16px 18px;
+  border: 1px solid rgb(241 235 221 / 0.18);
+  border-radius: 10px;
+  transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), transform var(--dur-3) var(--ease-out);
+}
+
+.station__freq {
+  display: block;
+  font-family: var(--font-graphic);
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  line-height: 1;
+  color: var(--orange);
+}
+
+.station__freq small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.station__name {
+  margin: 10px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.station__desc {
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+.station.is-tuned,
+.station:hover {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+  transform: translateY(-4px);
+}
+
+.station.is-tuned .station__freq,
+.station:hover .station__freq {
+  color: var(--orange-2);
+}
+
+.station.is-tuned .station__desc,
+.station:hover .station__desc {
+  opacity: 1;
+}
+
+/* ---- Responsive ------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .profile__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .idcard {
+    width: min(100%, 420px);
+  }
+
+  .tuner__stations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .idcard__stamp {
+    right: -10px;
+  }
+
+  .dossier__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding-right: 0;
+  }
+
+  .dossier__row[data-sample]::after {
+    top: 14px;
+    transform: rotate(2deg);
+  }
+
+  .tuner__stations {
+    grid-template-columns: 1fr;
+  }
+}
